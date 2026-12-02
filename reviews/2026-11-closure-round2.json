@@ -1,0 +1,191 @@
+{
+  "verdicts": [
+    {
+      "finding_id": "codex:F1",
+      "severity": "blocker",
+      "verdict": "closed",
+      "evidence": "simulation/dauchet.py:63–72 now distinguishes outward extensions from ordinary inward marker moves; enumeration includes both directions, and oracle_step uses an independent tape-array representation. Independent checks confirmed both inward moves and extension followed by return. The full rerun reproduced 16,023 machines, 150,192 runs, 988,438 checked rewrites and zero violations, matching paper/PAPER.md:71."
+    },
+    {
+      "finding_id": "codex:F2",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,27,79,87 restricts history growth to this construction and explicitly distinguishes machine-specific compilation from a fixed universal rule receiving programs on its input tape. The unsupported general necessity claim is removed."
+    },
+    {
+      "finding_id": "codex:F3",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,65,73,77 retains the variable-preservation hypothesis. The rerun reproduced 987,670 successful reconstructions for 16,003 qualifying machines and first-step collisions for all 20 excluded machines. The abstract and claim bindings report these populations separately."
+    },
+    {
+      "finding_id": "codex:F4",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:63 gives the separate tape-length coefficients; line 83 now states an upper bound and acknowledges a vanishing coefficient. Recomputing the referee's example gave the same 22-node increment at total list lengths 4, 14 and 104, consistent with the revised statement."
+    },
+    {
+      "finding_id": "codex:F5",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:83–87 confines storage growth to the explicit representation, discusses reversible uncomputation and the Bennett/Lange–McKenzie–Tapp space trade-offs, and distinguishes stored nodes from irreversibly lost bits. The storage-or-heat dichotomy is removed."
+    },
+    {
+      "finding_id": "codex:F6",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:77 engages Nishida, Palacios and Vidal's trace construction and identifies the narrower increment: one fixed rule eliminates the rule-label record, while the deepest V-node identifies the previous rewrite position. The added reference matches Crossref; its unchanged supporting source verdict is retained below."
+    },
+    {
+      "finding_id": "codex:F7",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "The manuscript diff hunk beginning @@ -16,8 +16,6 deletes the cited roadmap paragraph. Revised paper/PAPER.md:17–21 proceeds directly to the substantive distinction."
+    }
+  ],
+  "new_problems": [],
+  "claims_coverage": {
+    "complete": true,
+    "unbound_numbers": [],
+    "note": "Audited the entire manuscript, including spelled-out quantities, with the requested exclusions. All 115 claim passages occur in the manuscript; all 52 computation bindings match their results.json values. Recorded input and output hashes match, and the independent full rerun reproduced every scientific output."
+  },
+  "source_claims": [
+    {
+      "claim_id": "schonfinkel-k-s",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the definitions of C and S on printed pp. 361–362 of the [English translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). They give the stated equations."
+    },
+    {
+      "claim_id": "schonfinkel-j",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §6, printed p. 366, of the [translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf): the J construction and its dismissal are present."
+    },
+    {
+      "claim_id": "quine-set-theory",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected Quine's introduction, printed p. 357, in the [same volume extract](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). It explicitly connects this elimination of variables with set-theoretic difficulties."
+    },
+    {
+      "claim_id": "barker-iota",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved and read §1 of [Barker's archived page](https://web.archive.org/web/20021215002306/http://ling.ucsd.edu/~barker/Iota/), including the semantics and the displayed I, K and S derivations."
+    },
+    {
+      "claim_id": "fokker-x",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §2 and Theorem 3, printed pp. 2–3, of [Fokker's 1989 technical report](https://ics-archive.science.uu.nl/research/techreps/repo/CS-1989/1989-14.pdf). It gives the exact X and both identities. This checks the earlier report, not the 1992 journal typesetting."
+    },
+    {
+      "claim_id": "goldberg-schema",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the abstract and §4, Theorem 4.1, of the [BRICS report](https://www.brics.dk/RS/01/35/BRICS-RS-01-35.pdf). Its construction covers recursively enumerable sets under stated restrictions, including every finite set used in the manuscript's claim."
+    },
+    {
+      "claim_id": "bellot-craig",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the [publisher's first-page extract](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/a-new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F): Chauvin's objection, definitions, Craig's theorem, Lemma 1 and its opening identity argument. The remainder of the proof was unavailable."
+    },
+    {
+      "claim_id": "broda-damas",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the [publisher abstract](https://www.cambridge.org/core/journals/journal-of-functional-programming/article/on-combinatory-complete-sets-of-proper-combinators/0303D13A5B4E8160B9FEC85D514B18F9), which explicitly states decidability for the linear and affine cases."
+    },
+    {
+      "claim_id": "waldmann-s",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the journal abstract exposed in the indexed [article PDF](https://core.ac.uk/download/pdf/82822105.pdf). It states absence of ground loops and a decision procedure for existence of normal forms. The proofs were not inspected."
+    },
+    {
+      "claim_id": "rtaloop-s",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read [RTA Problem 97](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/97.html), including its ground-term convertibility question and Barendregt attribution. A supplementary search found no resolution; the historical listing alone cannot guarantee current unresolved status."
+    },
+    {
+      "claim_id": "rtaloop-statman",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read [RTA Problem 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html). It asks the stated order-below-three question and cites Statman 2000. The claim that it is listed as open is supported; Statman's full paper was not inspected."
+    },
+    {
+      "claim_id": "cook-rule110",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the overview, §2.3 and Figure 2 discussion on pp. 9–11 of [Cook's paper](https://content.wolfram.com/sites/13/2018/02/15-1-1.pdf). These support universality through encoding and periodic backgrounds. The complete construction was not independently proved."
+    },
+    {
+      "claim_id": "bennett-stages",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved and read the abstract and introduction of [Bennett 1973](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html), including history saving, output copying and reversible cleanup."
+    },
+    {
+      "claim_id": "landauer-kt",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the abstract on printed p. 183 of [Landauer's article](https://cqi.inf.usi.ch/qic/61_Landauer.pdf). It makes the attributed order-kT argument, qualified there as typical."
+    },
+    {
+      "claim_id": "lloyd-bounds",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §§1.3 and 2 of [Lloyd's preprint](https://arxiv.org/pdf/quant-ph/9908043), including the energy bound on operation rate and the entropy bound on memory."
+    },
+    {
+      "claim_id": "lloyd-landauer",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the thermodynamics box on preprint pp. 8–9 in [Lloyd](https://arxiv.org/pdf/quant-ph/9908043). It distinguishes information moved into observable storage from information lost into unobservable degrees of freedom and gives the stated entropy bound."
+    },
+    {
+      "claim_id": "nishida-trace",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Crossref matched all supplied bibliographic fields. Inspected §3.1, Definition 3 and footnote 2 of the [author-hosted manuscript](https://gvidal.webs.upv.es/confs/jlamp17/paper.pdf): rule label, position and erased-variable bindings are recorded; the substitution is empty for non-erasing rules."
+    },
+    {
+      "claim_id": "abramsky-automata",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Crossref matched all supplied bibliographic fields. Read the [author's arXiv abstract](https://arxiv.org/abs/1111.7154), which explicitly states compositional compilation into reversible automata with size linear in the functional term."
+    },
+    {
+      "claim_id": "bennett-tradeoff",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the abstract in the [Crossref record](https://api.crossref.org/works/10.1137/0218053), whose bibliographic fields match. It states the reported time and space bounds for every fixed positive epsilon."
+    },
+    {
+      "claim_id": "lange-space",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Crossref matched all supplied bibliographic fields. Retrieved and read the abstract and introduction of the [public preprint](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/LMT_ReversibleSpace.pdf). They establish space-preserving reversible simulation and describe its potentially exponential time cost."
+    },
+    {
+      "claim_id": "schonfinkel-currying",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected Quine's introduction and §§2–3 of the [English translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). They support variable elimination, currying, application and its association convention, and the C and S equations. Directed rewriting is explicitly introduced as the manuscript's modern convention."
+    }
+  ],
+  "visual": {
+    "page_count": 11,
+    "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "all_pages_inspected": true,
+    "problems": []
+  },
+  "contribution_after": {
+    "verdict": "new result",
+    "assessment": "The defensible increment is the modest extension of Bellot's obstruction to arbitrary first-order rule shapes, with a matching two-rule construction and Lean formalization. The corrected simulation supports the construction-specific resource and history-recovery account, while universality and reversible history saving are appropriately attributed to prior work."
+  },
+  "summary": "All seven findings are closed; no new problems were found. The full rerun matches the recorded results, quantitative coverage is complete, and all four added references match Crossref. The abstract has 247 words, the availability section is correct, no prohibited self-references occur, and all 11 pages passed visual inspection."
+}

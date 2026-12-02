@@ -5,6 +5,7 @@ import json
 import platform
 import sys
 import time
+from multiprocessing import Pool
 from pathlib import Path
 
 import dauchet
@@ -15,34 +16,63 @@ MAX_REWRITES = 10
 MAX_WORD = 2
 
 
+def _machine_job(job):
+    states, work, ins = job
+    m = dauchet.Machine(states, ["#L"] + list(work) + ["#R"], ins)
+    vp = dauchet.variable_preserving(m)
+    out = {"runs": 0, "rewrites": 0, "halted": 0, "inverse_checked": 0, "injective": 0,
+           "violations": 0, "shared_max": 0, "shared_min": None, "inward": 0,
+           "runs_with_inward": 0, "vp": vp, "vp_rewrites": 0, "nonvp_collision": False}
+    confs = dauchet.initial_configs(states, work, MAX_WORD)
+    for conf in confs:
+        rec = dauchet.run(m, conf, MAX_REWRITES)
+        out["runs"] += 1
+        out["rewrites"] += rec["rewrites"]
+        if vp:
+            out["vp_rewrites"] += rec["rewrites"]
+        out["halted"] += rec["halted"]
+        out["inverse_checked"] += rec["inverse_checked"]
+        out["injective"] += rec["injective_steps"]
+        out["violations"] += len(rec["violations"])
+        out["inward"] += rec["inward_marker_moves"]
+        out["runs_with_inward"] += rec["inward_marker_moves"] > 0
+        if rec["shared_increments"]:
+            out["shared_max"] = max(out["shared_max"], max(rec["shared_increments"]))
+            lo = min(rec["shared_increments"])
+            out["shared_min"] = lo if out["shared_min"] is None else min(out["shared_min"], lo)
+    if not vp:
+        keys = {}
+        for conf in confs:
+            k = dauchet.first_contractum_key(m, conf)
+            if k in keys and keys[k] != conf:
+                out["nonvp_collision"] = True
+                break
+            keys[k] = conf
+    return out
+
+
 def dauchet_class(states, work):
-    machines = runs = rewrites = halted = inverse_checked = injective = 0
-    vp_machines = 0
-    violations = 0
-    shared_max = 0
-    shared_min = None
-    for m in dauchet.all_machines(states, work):
-        machines += 1
-        vp_machines += dauchet.variable_preserving(m)
-        for conf in dauchet.initial_configs(states, work, MAX_WORD):
-            rec = dauchet.run(m, conf, MAX_REWRITES)
-            runs += 1
-            rewrites += rec["rewrites"]
-            halted += rec["halted"]
-            inverse_checked += rec["inverse_checked"]
-            injective += rec["injective_steps"]
-            violations += len(rec["violations"])
-            if rec["shared_increments"]:
-                shared_max = max(shared_max, max(rec["shared_increments"]))
-                lo = min(rec["shared_increments"])
-                shared_min = lo if shared_min is None else min(shared_min, lo)
-    return {"states": len(states), "working_letters": len(work), "machines": machines,
-            "variable_preserving_machines": vp_machines, "initial_configurations":
-            len(dauchet.initial_configs(states, work, MAX_WORD)), "runs": runs,
-            "rewrites_checked": rewrites, "halted_runs": halted,
-            "inverse_checked": inverse_checked, "injective_steps": injective,
-            "violations": violations, "max_shared_increment": shared_max,
-            "min_shared_increment": shared_min}
+    jobs = [(states, work, m.instructions) for m in dauchet.all_machines(states, work)]
+    with Pool(8) as pool:
+        parts = pool.map(_machine_job, jobs, chunksize=64)
+    shared_mins = [p["shared_min"] for p in parts if p["shared_min"] is not None]
+    vp_parts = [p for p in parts if p["vp"]]
+    return {"states": len(states), "working_letters": len(work), "machines": len(parts),
+            "variable_preserving_machines": len(vp_parts),
+            "non_variable_preserving_machines": len(parts) - len(vp_parts),
+            "non_variable_preserving_with_first_step_collision": sum(p["nonvp_collision"] for p in parts),
+            "initial_configurations": len(dauchet.initial_configs(states, work, MAX_WORD)),
+            "runs": sum(p["runs"] for p in parts),
+            "rewrites_checked": sum(p["rewrites"] for p in parts),
+            "variable_preserving_rewrites": sum(p["vp_rewrites"] for p in parts),
+            "halted_runs": sum(p["halted"] for p in parts),
+            "inverse_checked": sum(p["inverse_checked"] for p in parts),
+            "injective_steps": sum(p["injective"] for p in parts),
+            "violations": sum(p["violations"] for p in parts),
+            "inward_marker_moves": sum(p["inward"] for p in parts),
+            "runs_with_inward_marker_move": sum(p["runs_with_inward"] for p in parts),
+            "max_shared_increment": max(p["shared_max"] for p in parts),
+            "min_shared_increment": min(shared_mins)}
 
 
 def main():
@@ -73,7 +103,10 @@ def main():
     results["dauchet_totals"] = {k: sum(c[k] for c in classes) for k in
                                  ["machines", "runs", "rewrites_checked", "halted_runs",
                                   "inverse_checked", "injective_steps", "violations",
-                                  "variable_preserving_machines"]}
+                                  "variable_preserving_machines", "non_variable_preserving_machines",
+                                  "non_variable_preserving_with_first_step_collision",
+                                  "variable_preserving_rewrites", "inward_marker_moves",
+                                  "runs_with_inward_marker_move"]}
     results["seconds"] = round(time.time() - t0, 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")

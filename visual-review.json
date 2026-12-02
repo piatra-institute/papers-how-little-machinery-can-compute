@@ -1,0 +1,42 @@
+{
+  "pdf_sha256": "9e8f272c7bdf1dd789451204b19ecfb5b3e5c6cd270f7006955ff2883fdf6e04",
+  "reviewed": "2026-12-02",
+  "reviewer": {
+    "tool": "codex",
+    "model": "gpt-6-astra",
+    "family": "openai"
+  },
+  "authors": [
+    {
+      "tool": "claude-code",
+      "model": "claude-opus-5-5",
+      "family": "anthropic"
+    }
+  ],
+  "page_count": 11,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "all_pages_inspected": true,
+  "notes": "Every page rendered at 110 dpi with pdftoppm and inspected by the independent reviewer; no layout problems reported.",
+  "reports": [
+    {
+      "path": "reviews/2026-11-closure-round1.json",
+      "sha256": "97b70b067a119c815f090382f53dfc73f05cd7f9fa44a882c829d028a0c1e5e8"
+    },
+    {
+      "path": "reviews/2026-11-closure-round2.json",
+      "sha256": "1f3f9e141b0add2cdb29c8919ba4994f10d9a7ebae5dc804eff42d534f0b010c"
+    }
+  ]
+}

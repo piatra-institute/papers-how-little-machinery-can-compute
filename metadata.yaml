@@ -3,7 +3,7 @@ web_slug: how-little-machinery-can-compute
 title: 'How Little Machinery Can Compute: Single Rewrite Rules and Combinatory Completeness'
 header: HOW LITTLE MACHINERY CAN COMPUTE
 created: 2026-12
-date: November 2026
+date: December 2026
 paper_dir: paper
 has_simulation: true
 claims_target: claims.yaml
@@ -11,21 +11,7 @@ genre: theorem with formal proof and exhaustive enumeration
 coined_terms: []
 repo: git@github.com:piatra-institute/papers-how-little-machinery-can-compute.git
 github: https://github.com/piatra-institute/papers-how-little-machinery-can-compute
-status: built
-abstract: 'Schönfinkel''s combinators $K$ and $S$ replace bound variables and turn substitution into local
-  rewriting. We separate four readings of "only one operation": application as the sole operation; a single
-  generator, such as Barker''s iota or Fokker''s $X$; a single proper combinator, which Craig''s theorem
-  excludes; and a single rewrite rule of arbitrary shape, which Dauchet showed can simulate any Turing
-  machine through an encoding. We prove that every combinatorially complete rule set contains a collapsing
-  rule and a duplicating rule, and that these are distinct. Hence no single rewrite rule, of any shape
-  and over any number of constants, is combinatorially complete, while one constant and two rules suffice.
-  The proof extends Bellot''s argument for proper combinators and is checked in Lean. An exhaustive bounded
-  search over 165,744 single rules found identity witnesses only for collapsing rules, $S$ witnesses only
-  for duplicating rules, and no rule with both. For Dauchet''s rule we derive the exact growth of the
-  term at each rewrite and show that each rewrite is injective on reachable terms, so the computation
-  keeps its whole history, as in the first stage of Bennett''s reversible machines. These statements held
-  on every rewrite of 23,592 runs of 2,248 small machines. One rule suffices for universality only by
-  storing the program in the rule and keeping memory that grows with the number of steps, which a physical
-  implementation pays for in storage or erasure. The search and the machine classes are finite; the general
-  claims rest on the proofs.'
+status: published
+abstract: 'Schönfinkel''s combinators replace bound variables and turn substitution into local rewriting. We separate four readings of "only one operation": application as the sole operation; a single generator, such as Barker''s iota or Fokker''s $X$; a single proper combinator, which Craig''s theorem excludes; and a single rewrite rule of arbitrary shape, which Dauchet showed can simulate any Turing machine through an encoding. We prove that every combinatorially complete rule set contains a collapsing rule and a duplicating rule, and that these are distinct. Hence no single rewrite rule, of any shape and over any number of constants, is combinatorially complete, while one constant and two rules suffice. The proof, extending Bellot''s argument, is checked in Lean. An exhaustive bounded search over 165,744 single rules found no rule with both an identity witness and an $S$ witness. For Dauchet''s construction we derive the exact growth of the term at each rewrite and show that, when the rule keeps all its variables, each rewrite is injective on reachable terms, so the term stores its own history without a separate trace. The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20. The growing history belongs to this construction and its explicit representation: reversible simulations can reclaim it, and only bits actually erased incur Landauer''s cost. The search and the machine classes are finite; the general claims rest on the proofs.'
 checks: 2026-11
+web_blurb: "Can all of computation run on a single operation? Schönfinkel's combinators need two rules. The paper proves, with a check in Lean, that no single rewrite rule of any shape is combinatorially complete, so exact completeness needs two rules, while one rule can still simulate any Turing machine through an encoding. For that one-rule simulation it gives exact resource accounting: the term grows at every step and, for the machines it covers, keeps its whole history, a cost of this construction that a physical machine would pay in storage or in reversible uncomputation."

@@ -39,6 +39,17 @@ class DauchetTests(unittest.TestCase):
         self.assertTrue(rec["halted"])
         self.assertEqual(rec["rewrites"], rec["transitions"] + 1)
 
+    def test_inward_move_at_right_marker(self):
+        m = dauchet.Machine(["q", "r"], ["#L", "a", "#R"], [("q", "#R", "#R", "r", "L")])
+        rec = dauchet.run(m, (["a", "#L", "#L"], "q", "#R", ["#R"]), 5)
+        self.assertEqual(rec["violations"], [])
+        self.assertEqual(rec["inward_marker_moves"], 1)
+        self.assertEqual((rec["transitions"], rec["rewrites"]), (1, 2))
+
+    def test_oracle_extension(self):
+        tape, head, state = dauchet.oracle_step([("q", "#R", "a", "q", "R")], ["#L", "#L", "#R", "#R"], 2, "q")
+        self.assertEqual((tape, head), (["#L", "#L", "a", "#R", "#R"], 3))
+
 
 if __name__ == "__main__":
     unittest.main()

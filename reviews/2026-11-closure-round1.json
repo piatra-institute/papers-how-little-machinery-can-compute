@@ -1,0 +1,227 @@
+{
+  "verdicts": [
+    {
+      "finding_id": "codex:F1",
+      "severity": "blocker",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:55–71 distinguishes ordinary inward marker moves from outward extensions. simulation/dauchet.py:63–73,300–348 restores both directions and introduces a tape-array interpreter that does not call Machine.kind. Independent checks passed at both markers. The complete rerun reproduced 16,023 machines, 150,192 runs, 988,438 checked rewrites and zero violations."
+    },
+    {
+      "finding_id": "codex:F2",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,27,79,83–87 confines history growth to this construction and representation. Lines 27 and 79 explicitly place the simulated program on the input tape when the universal rule is fixed. The unsupported general necessity claim has been removed."
+    },
+    {
+      "finding_id": "codex:F3",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:9,65,73,77 retains the variable-preservation hypothesis and separates its coverage. The complete rerun reproduced 987,670 successful reconstructions for 16,003 qualifying machines and first-step collisions for all 20 excluded machines."
+    },
+    {
+      "finding_id": "codex:F4",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:63 supplies the separate tape-side coefficients; line 83 now states an upper bound linear in tape length. Recomputing the referee's example with left-list length 2 and right-list lengths 2,12,102 gave increment 22 throughout, consistent with the revised statement."
+    },
+    {
+      "finding_id": "codex:F5",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:83–87 restricts storage accounting to explicit trees and shared graphs, explains reversible uncomputation, and distinguishes stored nodes from irreversibly lost information. It engages Bennett's time–space trade-off and Lange–McKenzie–Tapp's space-preserving simulation. The inspected sources support these corrections."
+    },
+    {
+      "finding_id": "codex:F6",
+      "severity": "major",
+      "verdict": "closed",
+      "evidence": "paper/PAPER.md:77 now compares Nishida–Palacios–Vidal's trace mechanism and identifies the narrower increment: one fixed rule eliminates the rule-label record, while the deepest V-node identifies the position. Section 3.1, Definition 3 and footnote 2 of the cited manuscript support the comparison."
+    },
+    {
+      "finding_id": "codex:F7",
+      "severity": "minor",
+      "verdict": "closed",
+      "evidence": "REVIEW/diff.patch, manuscript hunk @@ -16,8 +16,6, deletes the cited roadmap paragraph. It is absent from the revised manuscript."
+    }
+  ],
+  "new_problems": [
+    {
+      "id": "closure:N1",
+      "severity": "minor",
+      "location": "claims.yaml; paper/PAPER.md throughout, especially line 69; scripts/audit_numbers.py",
+      "problem": "Quantitative passage coverage remains incomplete. The audit exempts every numeral inside mathematics and does not fail on unbound number words.",
+      "evidence": "The standalone quantity '$3$ nodes' at paper/PAPER.md:69 has no binding; it is not a constant inside a mathematical expression. Numerous written quantities also fall outside bound passages, including the theorem's repeated two-rule minimum and the proof's six substituted values. The complete occurrence list is in claims_coverage."
+    },
+    {
+      "id": "closure:N2",
+      "severity": "minor",
+      "location": "paper/PAPER.md:71; simulation/dauchet.py:321–324",
+      "problem": "The revised enumeration is described as covering every deterministic machine, but it excludes empty instruction tables without stating that restriction.",
+      "evidence": "The 'if ins' guard omits one machine per class. Including empty tables gives 400 and 15,625 machines; the reported 399 and 15,624 correctly count only nonempty tables. An empty-table machine is supported by the implementation and halts after zero transitions and one rewrite. State the nonempty-table restriction."
+    }
+  ],
+  "claims_coverage": {
+    "complete": false,
+    "unbound_numbers": [
+      "paper/PAPER.md:9 — 'four readings'; 'one operation'; 'single generator'; 'single proper combinator'; 'single rewrite rule' in both the universality and impossibility statements; 'one constant'; 'two rules'.",
+      "paper/PAPER.md:13 — 'one argument'; 'two arguments'; 'Two specific functions'; 'single argument'.",
+      "paper/PAPER.md:15 — 'three arbitrary terms'.",
+      "paper/PAPER.md:17 — 'third constant', counting U in addition to K and S.",
+      "paper/PAPER.md:19 — heading quantities 'Four meanings' and 'one operation'.",
+      "paper/PAPER.md:21 — 'one operation'.",
+      "paper/PAPER.md:23 — 'one generator'; 'a single closed term'; 'the single generator' in the lambda-term description.",
+      "paper/PAPER.md:25 — 'one proper combinator'; 'a single constant'; 'one rule'; 'no single proper combinator'; 'two sections by Craig'; 'Single proper combinators' in the subsequent discussion.",
+      "paper/PAPER.md:27 — 'one rewrite rule'; 'a single left-linear rewrite rule'; the rule count in 'one-rule rewriting systems'; 'one fixed rule'.",
+      "paper/PAPER.md:29 — 'two different success criteria'; 'the two criteria'; 'exactly one rule'.",
+      "paper/PAPER.md:31 — heading quantity 'Two rules'.",
+      "paper/PAPER.md:35 — 'at least two rules'; 'no single rewrite rule'. The theorem-a binding stops before this sentence.",
+      "paper/PAPER.md:37 — variable occurrence counts 'once' and 'twice'; 'the two rules'.",
+      "paper/PAPER.md:39 — 'a single proper combinator'; 'a single rule'; 'a single constant'; 'one generator'; 'at least two rules'.",
+      "paper/PAPER.md:41 — 'two rules' and 'one constant' in the opening sentence; 'one constant', 'two rules' and 'one rule' in the concluding minimum statement.",
+      "paper/PAPER.md:43 — 'a single well-formed rule'.",
+      "paper/PAPER.md:45 — 'One of the S witnesses' in the nested-pattern example.",
+      "paper/PAPER.md:47 — heading quantity 'one rule'.",
+      "paper/PAPER.md:51 — 'two end markers'; 'The single rule'.",
+      "paper/PAPER.md:55 — 'at most one candidate'.",
+      "paper/PAPER.md:61 — 'at most one redex'. The prop-b binding covers clause (c), not clause (a).",
+      "paper/PAPER.md:69 — 'two edges'; 'Exactly one candidate'; 'expands once'; 'one cell'; 'one list'; 'one letter'; '$3$ nodes'; 'six values'.",
+      "paper/PAPER.md:77 — 'a single rule' in the restatement of Theorem A.",
+      "paper/PAPER.md:79 — 'one candidate for each instruction'; 'one machine'.",
+      "paper/PAPER.md:83 — 'one concrete construction'; 'one' coefficient that can vanish.",
+      "paper/PAPER.md:87 — 'two rules'; 'only one' rule; 'one machine’s table'."
+    ],
+    "note": "Audited the entire manuscript, including headings, number words and standalone quantities inside math. Existing source, definition and interpretation passages were counted as bindings; mathematical-expression constants, identifiers, named bases, software versions and ordinal labels were excluded. All 52 computation claims have matching passages and reported values. Receipt hashes match, and the complete rerun reproduced every substantive results.json field."
+  },
+  "source_claims": [
+    {
+      "claim_id": "schonfinkel-k-s",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the definitions of C and S on printed pp. 361–362 of the [English translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). They give the stated equations."
+    },
+    {
+      "claim_id": "schonfinkel-j",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §6, printed p. 366, of the [translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf): the J construction and its dismissal are present."
+    },
+    {
+      "claim_id": "quine-set-theory",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected Quine's introduction, printed p. 357, in the [same volume extract](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). It explicitly connects this elimination of variables with set-theoretic difficulties."
+    },
+    {
+      "claim_id": "barker-iota",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved and read §1 of [Barker's archived page](https://web.archive.org/web/20021215002306/http://ling.ucsd.edu/~barker/Iota/), including the semantics and the displayed I, K and S derivations."
+    },
+    {
+      "claim_id": "fokker-x",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §2 and Theorem 3, printed pp. 2–3, of [Fokker's 1989 technical report](https://ics-archive.science.uu.nl/research/techreps/repo/CS-1989/1989-14.pdf). It gives the exact X and both identities. This checks the earlier report, not the 1992 journal typesetting."
+    },
+    {
+      "claim_id": "goldberg-schema",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the abstract and §4, Theorem 4.1, of the [BRICS report](https://www.brics.dk/RS/01/35/BRICS-RS-01-35.pdf). Its construction covers recursively enumerable sets under stated restrictions, including every finite set used in the manuscript's claim."
+    },
+    {
+      "claim_id": "bellot-craig",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the [publisher's first-page extract](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/a-new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F): Chauvin's objection, definitions, Craig's theorem, Lemma 1 and its opening identity argument. The remainder of the proof was unavailable."
+    },
+    {
+      "claim_id": "broda-damas",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the [publisher abstract](https://www.cambridge.org/core/journals/journal-of-functional-programming/article/on-combinatory-complete-sets-of-proper-combinators/0303D13A5B4E8160B9FEC85D514B18F9), which explicitly states decidability for the linear and affine cases."
+    },
+    {
+      "claim_id": "waldmann-s",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the journal abstract exposed in the indexed [article PDF](https://core.ac.uk/download/pdf/82822105.pdf). It states absence of ground loops and a decision procedure for existence of normal forms. The proofs were not inspected."
+    },
+    {
+      "claim_id": "rtaloop-s",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read [RTA Problem 97](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/97.html), including its ground-term convertibility question and Barendregt attribution. A supplementary search found no resolution; the historical listing alone cannot guarantee current unresolved status."
+    },
+    {
+      "claim_id": "rtaloop-statman",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read [RTA Problem 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html). It asks the stated order-below-three question and cites Statman 2000. The claim that it is listed as open is supported; Statman's full paper was not inspected."
+    },
+    {
+      "claim_id": "cook-rule110",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected the overview, §2.3 and Figure 2 discussion on pp. 9–11 of [Cook's paper](https://content.wolfram.com/sites/13/2018/02/15-1-1.pdf). These support universality through encoding and periodic backgrounds. The complete construction was not independently proved."
+    },
+    {
+      "claim_id": "bennett-stages",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Retrieved and read the abstract and introduction of [Bennett 1973](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html), including history saving, output copying and reversible cleanup."
+    },
+    {
+      "claim_id": "landauer-kt",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the abstract on printed p. 183 of [Landauer's article](https://cqi.inf.usi.ch/qic/61_Landauer.pdf). It makes the attributed order-kT argument, qualified there as typical."
+    },
+    {
+      "claim_id": "lloyd-bounds",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Inspected §§1.3 and 2 of [Lloyd's preprint](https://arxiv.org/pdf/quant-ph/9908043), including the energy bound on operation rate and the entropy bound on memory."
+    },
+    {
+      "claim_id": "lloyd-landauer",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Read the thermodynamics box on preprint pp. 8–9 in [Lloyd](https://arxiv.org/pdf/quant-ph/9908043). It distinguishes information moved into observable storage from information lost into unobservable degrees of freedom and gives the stated entropy bound."
+    },
+    {
+      "claim_id": "nishida-trace",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Crossref matched all supplied bibliographic fields. Inspected §3.1, Definition 3 and footnote 2 of the [author-hosted manuscript](https://gvidal.webs.upv.es/confs/jlamp17/paper.pdf): rule label, position and erased-variable bindings are recorded; the substitution is empty for non-erasing rules."
+    },
+    {
+      "claim_id": "abramsky-automata",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Crossref matched all supplied bibliographic fields. Read the [author's arXiv abstract](https://arxiv.org/abs/1111.7154), which explicitly states compositional compilation into reversible automata with size linear in the functional term."
+    },
+    {
+      "claim_id": "bennett-tradeoff",
+      "verdict": "supported",
+      "depth": "abstract",
+      "note": "Read the abstract in the [Crossref record](https://api.crossref.org/works/10.1137/0218053), whose bibliographic fields match. It states the reported time and space bounds for every fixed positive epsilon."
+    },
+    {
+      "claim_id": "lange-space",
+      "verdict": "supported",
+      "depth": "fulltext",
+      "note": "Crossref matched all supplied bibliographic fields. Retrieved and read the abstract and introduction of the [public preprint](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/LMT_ReversibleSpace.pdf). They establish space-preserving reversible simulation and describe its potentially exponential time cost."
+    }
+  ],
+  "visual": {
+    "page_count": 11,
+    "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "all_pages_inspected": true,
+    "problems": []
+  },
+  "contribution_after": {
+    "verdict": "new result",
+    "assessment": "The defensible increment is the arbitrary-pattern extension of the collapsing/duplicating obstruction, its checked Lean formalization, and the matching one-constant two-rule construction. The corrected simulation supports construction-specific resource accounting and history recovery; universal one-rule computation and reversible history techniques remain established prior work."
+  },
+  "summary": "All seven referee findings are closed. The full rerun reproduced the results, all 20 source claims have inspected support, and all 11 pages are visually sound. Remaining local issues are incomplete quantity bindings and the unstated exclusion of empty instruction tables. The abstract has 247 words; the availability section is correct, and no prohibited self-reference was found."
+}

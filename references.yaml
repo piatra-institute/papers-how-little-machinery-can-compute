@@ -203,3 +203,42 @@ references:
   page: 1047-1054
   issued: {date-parts: [[2000]]}
   DOI: 10.1038/35023282
+- id: bennett1989
+  type: article-journal
+  author: [{family: Bennett, given: Charles H.}]
+  title: Time/space trade-offs for reversible computation
+  container-title: SIAM Journal on Computing
+  volume: '18'
+  issue: '4'
+  page: 766-776
+  issued: {date-parts: [[1989]]}
+  DOI: 10.1137/0218053
+- id: lange2000
+  type: article-journal
+  author: [{family: Lange, given: Klaus-Jörn}, {family: McKenzie, given: Pierre}, {family: Tapp, given: Alain}]
+  title: Reversible space equals deterministic space
+  container-title: Journal of Computer and System Sciences
+  volume: '60'
+  issue: '2'
+  page: 354-367
+  issued: {date-parts: [[2000]]}
+  DOI: 10.1006/jcss.1999.1672
+- id: nishida2018
+  type: article-journal
+  author: [{family: Nishida, given: Naoki}, {family: Palacios, given: Adrián}, {family: Vidal, given: Germán}]
+  title: Reversible computation in term rewriting
+  container-title: Journal of Logical and Algebraic Methods in Programming
+  volume: '94'
+  page: 128-149
+  issued: {date-parts: [[2018]]}
+  DOI: 10.1016/j.jlamp.2017.10.003
+- id: abramsky2005
+  type: article-journal
+  author: [{family: Abramsky, given: Samson}]
+  title: A structural approach to reversible computation
+  container-title: Theoretical Computer Science
+  volume: '347'
+  issue: '3'
+  page: 441-464
+  issued: {date-parts: [[2005]]}
+  DOI: 10.1016/j.tcs.2005.07.002

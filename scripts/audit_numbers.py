@@ -1,11 +1,14 @@
 """Audit every digit and number word in paper/PAPER.md against claims.yaml.
 
-No numeral is exempted by value. Each token is classified by where it occurs:
-front matter, a math span, an inline code span, a citation bracket, or prose.
-A prose digit token passes only if it is the `reported` value of a computation
-claim whose passage covers it, or lies inside the passage of a definition claim
-(names and versions). Every number word is listed with its claim coverage.
-Exit status 1 if any prose digit token is unaccounted for.
+No numeral or number word is exempted by value. Rules, by location:
+- front matter and citation brackets are listed and not checked;
+- a digit in prose, or a numeral standing alone in a math span (such as `$3$`),
+  passes only if it is the `reported` value of a computation claim whose passage
+  covers it, or lies inside the passage of a definition claim;
+- a digit inside a larger math expression or inline code passes only if some
+  claim passage covers it;
+- a number word passes only if some claim passage covers it.
+Exit status 1 if anything is unbound.
 
 Usage: python3 scripts/audit_numbers.py   (from the repository root)
 """
@@ -16,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-paper = (ROOT / "paper" / "PAPER.md").read_text()
+body = (ROOT / "paper" / "PAPER.md").read_text()
 claims = yaml.safe_load((ROOT / "claims.yaml").read_text())["claims"]
 
 WORDS = ("zero one two three four five six seven eight nine ten eleven twelve twenty thirty forty "
@@ -34,51 +37,60 @@ def inside(pos, ranges):
     return any(a <= pos < b for a, b in ranges)
 
 
-fm_end = paper.index("\n---", 3) + 4
-body = paper
-special = {
-    "front matter": [(0, fm_end)],
-    "display math": spans(r"\$\$.*?\$\$", body),
-    "inline math": spans(r"(?<!\$)\$(?!\$)[^$]+?\$", body),
-    "code": spans(r"`[^`]+`", body),
-    "citation": spans(r"\[@[^\]]+\]", body),
-}
+fm_end = body.index("\n---", 3) + 4
+refs_start = body.index("## References")
+math_spans = spans(r"\$\$.*?\$\$", body) + spans(r"(?<!\$)\$(?!\$)[^$]+?\$", body)
+lone_math = [m.span() for m in re.finditer(r"(?<!\$)\$(\d[\d,.]*)\$", body)]
+skip = {"front matter": [(0, fm_end)], "citation": spans(r"\[@[^\]]+\]", body)}
+code_spans = spans(r"`[^`]+`", body)
+
 claim_spans = []
 for c in claims:
     start = body.find(c["passage"])
     if start < 0:
         print(f"PASSAGE NOT FOUND: {c['id']}")
         continue
-    claim_spans.append((start, start + len(c["passage"]), c))
+    while start >= 0:
+        claim_spans.append((start, start + len(c["passage"]), c))
+        start = body.find(c["passage"], start + 1)
+
+
+def covering(pos):
+    return [c for a, b, c in claim_spans if a <= pos < b]
+
 
 failures = 0
 print("== digit tokens")
-for m in DIGIT.finditer(body):
+for m in DIGIT.finditer(body[:refs_start]):
     tok = m.group(0).rstrip(".,")
     pos = m.start()
-    where = next((k for k, r in special.items() if inside(pos, r)), "prose")
-    status = where
-    if where == "prose":
-        cov = [c for a, b, c in claim_spans if a <= pos < b]
+    line = body.count("\n", 0, pos) + 1
+    where = next((k for k, r in skip.items() if inside(pos, r)), None)
+    if where:
+        print(f"line {line:4d}  {tok:>10}  {where}")
+        continue
+    cov = covering(pos)
+    strict = not inside(pos, math_spans + code_spans) or inside(pos, lone_math)
+    if strict:
         bound = [c["id"] for c in cov if c["kind"] == "computation" and c["evidence"]["reported"] == tok]
         named = [c["id"] for c in cov if c["kind"] == "definition"]
-        if bound:
-            status = "bound: " + ",".join(bound)
-        elif named:
-            status = "definition: " + ",".join(named)
-        else:
-            status = "UNACCOUNTED"
-            failures += 1
-    line = body.count("\n", 0, pos) + 1
+        status = ("bound: " + ",".join(bound)) if bound else ("definition: " + ",".join(named)) if named else "UNBOUND"
+    else:
+        status = ("in math/code, covered by: " + ",".join(c["id"] for c in cov)) if cov else "UNBOUND (math/code)"
+    if status.startswith("UNBOUND"):
+        failures += 1
     print(f"line {line:4d}  {tok:>10}  {status}")
 
 print("== number words")
-for m in WORD.finditer(body):
+for m in WORD.finditer(body[:refs_start]):
     pos = m.start()
     line = body.count("\n", 0, pos) + 1
-    cov = [c["id"] for a, b, c in claim_spans if a <= pos < b]
-    ctx = body[max(0, pos - 30):pos + 30].replace("\n", " ")
-    print(f"line {line:4d}  {m.group(0):>8}  claims={cov or '-'}  ...{ctx}...")
+    if inside(pos, skip["front matter"]) or inside(pos, skip["citation"]):
+        continue
+    cov = [c["id"] for c in covering(pos)]
+    if not cov:
+        failures += 1
+    print(f"line {line:4d}  {m.group(0):>8}  {'covered by: ' + ','.join(cov) if cov else 'UNBOUND'}")
 
-print(f"unaccounted prose digit tokens: {failures}")
+print(f"unbound tokens: {failures}")
 sys.exit(1 if failures else 0)

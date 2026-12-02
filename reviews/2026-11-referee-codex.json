@@ -1,0 +1,138 @@
+{
+  "paper": "How Little Machinery Can Compute: Single Rewrite Rules and Combinatory Completeness",
+  "central_claims": [
+    "Exact combinatory completeness requires at least two first-order rewrite rules. The argument is sound: the last step of Ix →* x requires a collapsing rule; S'xyz →* xz(yz) requires duplication; a well-formed collapsing rule cannot duplicate. I independently checked lean/OneRule.lean with Lean 4.15.0; it compiled with the reported axioms.",
+    "One constant and two rules attain this lower bound: QQxy → x and Q(QQ)xyz → xz(yz) implement K and S, allowing bracket abstraction. The executable controls passed. The full bounded search reproduced 165,744 rules, 37 identity witnesses, 7 K witnesses, 3 S witnesses and no identity/S overlap.",
+    "For the implemented Dauchet-style construction, the paper derives a unique active redex, an exact tree-size recurrence, a sharing bound and conditional recovery of preceding terms. The derivations describe the implemented restricted machine model, and the complete rerun reproduced all reported results. However, that model omits inward end-marker transitions and therefore does not establish the advertised accounting for a general universal simulation.",
+    "The paper infers that one-rule universality requires putting the program into the rule, retaining growing history, and ultimately paying for storage or erasure. These necessity claims exceed the construction-specific results. The fixed universal-rule observation already permits programs in input terms, and node counts do not establish unavoidable thermodynamic information loss."
+  ],
+  "contribution": {
+    "verdict": "new result",
+    "what_is_new": "The defensible increment is the extension of Bellot's obstruction to arbitrary first-order rule shapes, together with its Lean formalization and an explicit matching two-rule construction. I found no verified prior statement of this exact generalization; its proof is nevertheless a short extension of existing arguments. The node accounting and recoverable V-structure are construction-specific additions. One-rule universality and history-based reversibility are established results. The accounting cannot presently be advertised as verified for the general universal construction because the implemented machine model is restricted incorrectly.",
+    "closest_prior_work": [
+      {
+        "work": "P. Bellot, A new proof for Craig's theorem (1985)",
+        "identifier": "DOI: 10.2307/2274227",
+        "how_verified": "Crossref requests returned HTTP 429; an OpenAlex DOI lookup matched author, title, year and journal. Read the definitions, theorem and Lemma 1 in the [publisher's extract](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/a-new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F).",
+        "relation": "Establishes the two-element obstruction for proper combinator bases. The manuscript generalizes the last-step argument and occurrence invariant beyond proper combinators."
+      },
+      {
+        "work": "Max Dauchet, Simulation of Turing machines by a regular rewrite rule (1992)",
+        "identifier": "DOI: 10.1016/0304-3975(92)90022-8",
+        "how_verified": "Crossref DOI lookup matched author, title, year, journal, volume and pages. Read the [full-text transcription](https://www.academia.edu/74058815/Simulation_of_Turing_machines_by_a_regular_rewrite_rule), particularly §§2–5.",
+        "relation": "Supplies the original single-rule simulation, including a fixed universal rule. The manuscript adds resource accounting; the underlying universality construction is prior work."
+      },
+      {
+        "work": "C. H. Bennett, Logical Reversibility of Computation (1973)",
+        "identifier": "DOI: 10.1147/rd.176.0525",
+        "how_verified": "Crossref DOI lookup matched the bibliographic fields. Retrieved and read the introduction and history-cleanup discussion in the [public full text](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html).",
+        "relation": "Already establishes history-saving simulation and reversible removal of intermediate history. The manuscript's contribution is identifying this structure inside a particular rewrite encoding."
+      },
+      {
+        "work": "Naoki Nishida, Adrián Palacios and Germán Vidal, Reversible computation in term rewriting (2018)",
+        "identifier": "DOI: 10.1016/j.jlamp.2017.10.003",
+        "how_verified": "Crossref bibliographic query matched authors, title, year and publication details. Read §3.1, Definition 3 and Theorems 9 and 11 in the [author-hosted manuscript](https://gvidal.webs.upv.es/confs/jlamp17/paper.pdf).",
+        "relation": "Direct prior work on reconstructing rewrite steps using rule identity, rewrite position and erased substitutions. For non-erasing rules, no erased-variable bindings need recording. This is missing from the manuscript's positioning of Proposition B(c)."
+      },
+      {
+        "work": "Charles H. Bennett, Time/Space Trade-Offs for Reversible Computation (1989)",
+        "identifier": "DOI: 10.1137/0218053",
+        "how_verified": "Crossref bibliographic query matched the publication. Read the abstract and opening simulation discussion in the [public paper](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/Bennett_Tradeoffs.pdf).",
+        "relation": "Cornerstone missing literature for the physical-cost discussion: reversible simulation can reduce history storage by trading additional computation time."
+      },
+      {
+        "work": "Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp, Reversible Space Equals Deterministic Space (2000)",
+        "identifier": "DOI: 10.1006/jcss.1999.1672",
+        "how_verified": "Crossref DOI lookup matched authors, title, year, journal and pages. Read the abstract and introduction of the [public preprint](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/LMT_ReversibleSpace.pdf).",
+        "relation": "Shows reversible simulation with O(S) space, at substantial time cost. It prevents treating linear history accumulation as a general requirement of reversible computation."
+      }
+    ],
+    "strongest_feasible_extension": "Develop a machine-checked simulation-and-cost theorem for a source-faithful Dauchet compiler. Restore inward end-marker moves, specify every candidate term explicitly, and extend the existing Lean development to prove transition correspondence and the resource recurrence for arbitrary well-formed machines. Validate the executable compiler against an independent transition-table interpreter. This would turn the restricted implementation checks into a verified result about the universal construction."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "category": "correctness",
+      "location": "paper/PAPER.md:53–73,83; simulation/dauchet.py:48–81,115–129,304–321",
+      "passage": "Proposition B gives the growth for one concrete universal mechanism.",
+      "problem": "The implemented machine model is not Turing universal on the encoded configurations studied. Every end-marker instruction is forced to extend outward. Once the head reaches a marker, it can never return to read newly allocated working cells. Before reaching a marker the working region is fixed and finite; afterward only finite control determines halting. The direct simulator and rewrite implementation share the same erroneous instruction classifier, so their agreement does not validate fidelity to general Turing machines.",
+      "evidence": "Machine.kind at lines 61–66 classifies every #R read as special_right and every #L read as special_left, ignoring direction. all_machines at lines 313–316 excludes inward marker moves. Running python3 /tmp/how-little-referee/referee_checks.py showed that (q,#R,#R,r,L) is executed outward instead of moving left onto the adjacent a. The same script decided all 23,592 starts: 10,896 halt and 12,696 enter provably infinite behavior, with at most five transitions before halting or detecting a finite-control cycle. Dauchet's §2.1 distinguishes ordinary moves from special outward extensions; see [the original text](https://www.academia.edu/74058815/Simulation_of_Turing_machines_by_a_regular_rewrite_rule).",
+      "repair": "Restore ordinary inward moves at both markers and distinguish them from outward tape-extension instructions. Update candidate construction, enumeration and the definitions of s_R and s_L accordingly. Check the corrected implementation against an oracle that does not reuse Machine.kind, then regenerate the results.",
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "category": "correctness",
+      "location": "paper/PAPER.md:9,79,87",
+      "passage": "One rule suffices for universality only by storing the program in the rule and keeping memory that grows with the number of steps, which a physical implementation pays for in storage or erasure.",
+      "problem": "A sufficient construction is presented as a necessary condition for all one-rule universality. Theorem A concerns exact combinatory completeness; it proves no general history-storage lower bound for encoded computation. Moreover, a fixed universal rule need not change with the simulated program: that program can reside in the initial encoded tape.",
+      "evidence": "The manuscript itself states at line 29 that fixing a universal machine gives one fixed rule simulating every machine. Dauchet's Corollary 5.3 makes precisely that construction. Proposition B quantifies over the displayed encoding, not over all universal single-rule systems. Neither lean/OneRule.lean nor the Python code proves the claimed universal necessity. [Dauchet, Corollary 5.3](https://www.academia.edu/74058815/Simulation_of_Turing_machines_by_a_regular_rewrite_rule).",
+      "repair": "State that this compilation puts the selected machine's transition table into its rule and retains a growing term history. Explicitly distinguish a machine-specific rule from a fixed universal rule receiving a program as input. Remove the unsupported necessity claim.",
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "category": "abstract",
+      "location": "paper/PAPER.md:9,51,67,73; claims.yaml:17–40",
+      "passage": "For Dauchet's rule we derive the exact growth of the term at each rewrite and show that each rewrite is injective on reachable terms, so the computation keeps its whole history, as in the first stage of Bennett's reversible machines. These statements held on every rewrite of 23,592 runs of 2,248 small machines.",
+      "problem": "The abstract drops Proposition B(c)'s variable-preservation condition and claims coverage of all machines. The implementation checks inversion only for 2,228 machines, and injectivity actually fails for members of the excluded class.",
+      "evidence": "simulation/dauchet.py:280–286 guards inversion with variable_preserving. results.json reports 142,656 inverse checks versus 143,424 rewrites. The independent referee_checks.py constructs an enumerated two-state machine with sole instruction (q0,#R,a,q0,R). The enumerated configurations ([#L],q0,#L,[a,#R,#R]) and ([#L],q0,#L,[a,a,#R,#R]) have different encodings, of sizes 20 and 22, but identical contracta of size 20. Its output confirms machine_enumerated=true, configs_enumerated=true, inputs_differ=true and contracta_equal=true.",
+      "repair": "Retain the variable-preservation hypothesis in the abstract and introductory description. Report 2,228 machines and 142,656 checked rewrites for history recovery separately from the other checks. Rebind the revised claims.",
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "category": "correctness",
+      "location": "paper/PAPER.md:83",
+      "passage": "and by an amount proportional to the tape length when the machine has more than one instruction",
+      "problem": "Having more than one instruction does not make the increment uniformly proportional to total tape length. The end-marker correction terms can cancel dependence on an entire tape side.",
+      "evidence": "Expanding Proposition B(b) gives coefficients 2(m−1−s_L) on ℓ_t and 2(m−1−s_R) on r_t. For the fixed machine with instructions (q,a,a,q,R) and (q,#R,a,q,R), m=2, s_R=1 and s_L=0, so ΔN=2ℓ_t+18, independent of r_t. referee_checks.py held ℓ_t=2 and increased total list length through 4, 14 and 104; predicted and actual increments were 22 in every case.",
+      "repair": "Give the exact coefficients, or state an upper bound linear in tape length. A uniform two-sided proportional-growth claim requires both coefficients to be positive.",
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "severity": "major",
+      "category": "reality-check",
+      "location": "paper/PAPER.md:85–87",
+      "passage": "A one-rule system of Dauchet's kind can either keep its history, paying in memory, or delegate erasure to whatever implements it, paying in heat; the rule count does not choose between them.",
+      "problem": "This treats freeing history storage as necessarily irreversible information loss. The counted tree nodes and shared subterms are representation sizes, not independently lost bits. A physical implementation can exploit redundancy, recomputation and reversible uncomputation; the paper specifies neither an implementation model excluding these possibilities nor an information-loss calculation establishing a heat lower bound.",
+      "evidence": "Bennett's cited 1973 paper explicitly explains that deterministic history is redundant and can be removed reversibly. Its later storage discussion already considers segmented cleanup. Missing cornerstone results sharpen this: [Bennett 1989](https://doi.org/10.1137/0218053) gives time–space trade-offs, and [Lange, McKenzie and Tapp 2000](https://doi.org/10.1006/jcss.1999.1672) gives O(S)-space reversible simulation. Their identities were verified against Crossref and the supporting text inspected. Proposition B contains no entropy or physical-encoding model.",
+      "repair": "Restrict the storage conclusion to the specified explicit tree/DAG representation. Apply Landauer's bound only to information shown to be irreversibly discarded. Engage the reversible time–space literature and explain which observable behavior a compressed or cleaned-up implementation must preserve.",
+      "confidence": "high"
+    },
+    {
+      "id": "F6",
+      "severity": "major",
+      "category": "missing-literature",
+      "location": "paper/PAPER.md:67–77; references.yaml",
+      "passage": "when every variable of the left side occurs on the right, equal contracta come from equal redexes.",
+      "problem": "The reversibility contribution is positioned only against Bennett's machine construction, omitting direct prior work on reversible term rewriting. That literature already identifies exactly which information is needed to reconstruct a rewrite step, including the special simplification for non-erasing rules.",
+      "evidence": "Nishida, Palacios and Vidal, DOI 10.1016/j.jlamp.2017.10.003, §3.1 Definition 3 records the rule, position and substitutions for erased variables; its footnote explicitly eliminates that substitution record for non-erasing rules. Theorems 9 and 11 establish inversion and deterministic backward reconstruction. Read these passages in the [author-hosted manuscript](https://gvidal.webs.upv.es/confs/jlamp17/paper.pdf); the work is absent from references.yaml.",
+      "repair": "Cite and compare this framework. Identify the construction-specific increment precisely: one fixed rule and the deepest V-node make rule identity and rewrite position recoverable from the term itself, without a separate trace.",
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "severity": "minor",
+      "category": "prose",
+      "location": "paper/PAPER.md:19",
+      "passage": "The remainder of this paper concerns one question that Schönfinkel already raised: how far the primitive machinery can be reduced. We distinguish four things that \"only one operation\" can mean, prove that one of them is impossible in a sense stronger than the classical result, and measure what another of them costs.",
+      "problem": "This is roadmap meta-commentary, which the supplied collection standards explicitly prohibit.",
+      "evidence": "The Writing section of brief/standards.md requires no roadmap paragraphs. This paragraph describes the paper's forthcoming organization; the following section already introduces the distinctions directly.",
+      "repair": "Delete the roadmap paragraph or replace it with a substantive statement of the question.",
+      "confidence": "high"
+    }
+  ],
+  "checks_not_done": [
+    "Bellot's complete two-page proof was not accessible; the novelty comparison used the publisher's extract containing the definitions, theorem, first lemma and beginning of its proof.",
+    "Dauchet's 1992 text was inspected through a full-text transcription, but the original figure images were not verified individually. The 1989 conference paper was checked bibliographically, not in full.",
+    "Full-text support was not checked for every textbook and peripheral citation, including Curry–Feys, Barendregt, Hindley–Seldin, Fokker, Waldmann and Statman. Bibliographic identities were checked; the iota and Fokker reductions were independently recomputed.",
+    "The novelty search cannot exclude an earlier statement of the arbitrary-pattern obstruction. Open-problem claims were checked against the RTA pages and accessible literature, without an exhaustive audit of every subsequent publication.",
+    "No physical implementation or thermodynamic measurements were supplied, so physical energy costs could not be recomputed."
+  ]
+}

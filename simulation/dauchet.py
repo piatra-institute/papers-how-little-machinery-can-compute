@@ -48,8 +48,10 @@ def list_symbols(t):
 class Machine:
     """States, letters (first '#L', last '#R') and instructions.
 
-    An instruction is (state, letter, write, new_state, move). Letters '#R' and
-    '#L' only admit Dauchet's special right and left moves respectively.
+    An instruction is (state, letter, write, new_state, move). At the inner end
+    markers an outward move is Dauchet's special tape extension (it writes a
+    working letter and allocates a cell); an inward move is an ordinary move that
+    writes the marker back.
     """
 
     def __init__(self, states, letters, instructions):
@@ -59,26 +61,15 @@ class Machine:
         self.table = {(i[0], i[1]): i for i in self.instructions}
 
     def kind(self, ins):
-        if ins[1] == "#R":
+        """Outward moves at an end marker extend the tape; every other move is ordinary.
+
+        An inward move at a marker writes the marker back (enforced in all_machines).
+        """
+        if ins[1] == "#R" and ins[4] == "R":
             return "special_right"
-        if ins[1] == "#L":
+        if ins[1] == "#L" and ins[4] == "L":
             return "special_left"
         return "ordinary_right" if ins[4] == "R" else "ordinary_left"
-
-    def step(self, conf):
-        left, state, cur, right = conf
-        ins = self.table.get((state, cur))
-        if ins is None:
-            return None
-        _, _, b, q2, move = ins
-        k = self.kind(ins)
-        if k == "ordinary_right":
-            return ([b] + left, q2, right[0], right[1:])
-        if k == "ordinary_left":
-            return (left[1:], q2, left[0], [b] + right)
-        if k == "special_right":
-            return ([b] + left, q2, right[0], ["#R"])
-        return (["#L"], q2, left[0], [b] + right)
 
 
 def config_term(machine, conf):
@@ -252,9 +243,11 @@ def run(machine, conf, max_rewrites):
     term = config_term(machine, conf)
     rec = {"rewrites": 0, "transitions": 0, "halted": False, "violations": [],
            "sizes": [term.size], "shared_sizes": [shared_size(term)],
-           "shared_increments": [], "injective_steps": 0, "inverse_checked": 0}
+           "shared_increments": [], "injective_steps": 0, "inverse_checked": 0,
+           "inward_marker_moves": 0}
     vp = variable_preserving(machine)
-    cur = conf
+    left, state, sym, right = conf
+    cur = (list(reversed(left)) + [sym] + list(right), len(left), state)
     if term.size != predicted_increment(machine, conf)[1]:
         rec["violations"].append("initial size")
     while rec["rewrites"] < max_rewrites:
@@ -271,7 +264,7 @@ def run(machine, conf, max_rewrites):
             rec["violations"].append("depth %d at step %d" % (len(path), t))
         active = (list_symbols(cons(s["xh"], s["xt"])), s["zs"].lab, s["zc"].lab,
                   list_symbols(cons(s["yh"], s["yt"])))
-        if cur is None or active != (list(cur[0]), cur[1], cur[2], list(cur[3])):
+        if cur is None or active != oracle_config(*cur):
             rec["violations"].append("configuration mismatch at step %d" % t)
         inc, _ = predicted_increment(machine, active)
         new = replace_at(term, path, right_side(machine, s))
@@ -292,9 +285,12 @@ def run(machine, conf, max_rewrites):
         term = new
         rec["sizes"].append(term.size)
         rec["rewrites"] += 1
-        nxt = machine.step(cur) if cur is not None else None
+        nxt = oracle_step(machine.instructions, *cur) if cur is not None else None
         if nxt is not None:
             rec["transitions"] += 1
+            if cur[0][cur[1]] in ("#L", "#R") and nxt[0][nxt[1]] not in ("#L", "#R") \
+                    and len(nxt[0]) == len(cur[0]):
+                rec["inward_marker_moves"] += 1
         cur = nxt
     if rec["halted"] and rec["rewrites"] != rec["transitions"] + 1:
         rec["violations"].append("halting count")
@@ -302,7 +298,12 @@ def run(machine, conf, max_rewrites):
 
 
 def all_machines(states, work_letters):
-    """Every deterministic machine over the given states and working letters."""
+    """Every deterministic machine over the given states and working letters.
+
+    At a working letter: write a working letter, any state, move L or R. At '#R':
+    extend outward (write a working letter, move R) or move inward (write '#R',
+    move L). At '#L' symmetrically.
+    """
     letters = ["#L"] + list(work_letters) + ["#R"]
     options = []
     for q in states:
@@ -312,13 +313,44 @@ def all_machines(states, work_letters):
                 opts += [(q, a, b, q2, d) for b in work_letters for q2 in states for d in "LR"]
             elif a == "#R":
                 opts += [(q, a, b, q2, "R") for b in work_letters for q2 in states]
+                opts += [(q, a, "#R", q2, "L") for q2 in states]
             else:
                 opts += [(q, a, b, q2, "L") for b in work_letters for q2 in states]
+                opts += [(q, a, "#L", q2, "R") for q2 in states]
             options.append(opts)
     for choice in product(*options):
         ins = [c for c in choice if c is not None]
         if ins:
             yield Machine(states, letters, ins)
+
+
+def oracle_step(instructions, tape, head, state):
+    """Independent tape-array interpreter; does not use Machine.kind.
+
+    The tape list includes both pairs of end markers; head indexes it.
+    Returns (tape, head, state) or None when no instruction applies.
+    """
+    table = {(i[0], i[1]): i for i in instructions}
+    sym = tape[head]
+    if (state, sym) not in table:
+        return None
+    _, _, write, new_state, move = table[(state, sym)]
+    tape = list(tape)
+    if sym == "#R" and move == "R":
+        tape[head] = write
+        tape.insert(head + 1, "#R")
+        head += 1
+    elif sym == "#L" and move == "L":
+        tape[head] = write
+        tape.insert(head, "#L")
+    else:
+        tape[head] = write
+        head += 1 if move == "R" else -1
+    return tape, head, new_state
+
+
+def oracle_config(tape, head, state):
+    return (list(reversed(tape[:head])), state, tape[head], list(tape[head + 1:]))
 
 
 def initial_configs(states, work_letters, max_word=2):
@@ -339,3 +371,10 @@ def dauchet_example():
     m = Machine(["q", "r"], ["#L", "a", "b", "#R"],
                 [("q", "a", "a", "r", "R"), ("r", "b", "a", "q", "R"), ("q", "#R", "b", "q", "R")])
     return m, (["#L", "#L"], "q", "a", ["b", "#R", "#R"])
+
+
+def first_contractum_key(machine, conf):
+    """Structural key of the term after one rewrite from the encoding of conf."""
+    term = config_term(machine, conf)
+    (path, sub), = find_redexes(machine, term)
+    return replace_at(term, path, right_side(machine, sub)).key()

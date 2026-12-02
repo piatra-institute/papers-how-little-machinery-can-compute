@@ -20,8 +20,14 @@ Each entry: identity check, what was inspected, and the limits of the use.
 - **cook2004.** The Crossref record for DOI 10.25088/complexsystems.15.1.1 matches title, year, volume and pages but lists an empty first author before Matthew Cook, which the identity checker reads as a mismatch; the DOI is therefore omitted from the bibliography and the entry carries the publisher's abstract URL. Abstract and Figure 2 caption read in the publisher PDF.
 - **landauer1961.** Crossref matches; abstract read by OCR of the scanned 2000 reprint.
 - **bennett1973.** Crossref matches; abstract read by OCR of a scanned copy.
+- **nishida2018.** Crossref matches (JLAMP 94, 128-149, 2018). Read section 3.1 of the author-hosted manuscript: trace terms record rule label, position and the bindings of erased variables (Definition 3); footnote 2 notes that the substitution is the identity for non-erasing rules.
+- **abramsky2005.** Crossref matches; abstract read via Semantic Scholar (compositional mapping of functional programs into reversible automata of size linear in the term). Full text not read.
+- **bennett1989.** Crossref matches; abstract read in the Crossref record (reversible simulation in time O(T^(1+eps)) and space O(S log T)).
+- **lange2000.** Crossref matches; abstract and introduction of the public preprint read (reversible simulation of S(n)-space machines in space S(n)).
 - **lloyd2000.** Crossref matches the Nature article; the arXiv preprint quant-ph/9908043 was read. Numbers from Lloyd are not quoted in the paper.
 
 No reference title contains an arrow or other glyph missing from Palatino.
+
+Revision 1 (December 2026) added the four entries above after the referee pointed to the reversible-rewriting and time-space literature.
 
 Seed material (chats/seed) was used as leads only. Seed checks performed: four of the five seed Lean files compile under Lean 4.15.0; CurryObstruction.lean fails under 4.15.0 (an elaboration difference for the `▸` notation) and compiles under Lean 4.36.0. The seed's Dauchet example numbers (initial size 23, size 71 after one rewrite, closed form 2t^2+42t+29 from t = 2, halting after n+1 rewrites) were reproduced independently by the recorded run.

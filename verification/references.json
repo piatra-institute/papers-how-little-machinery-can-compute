@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "references_sha256": "8fbd54629fa387d25018605a5c442ca63143b3f0f4e4f9bb9e23bb936161173d",
+  "references_sha256": "38eca7eb96898bb981eca503c00b872b715260c21ae1437f0622f366f0f6a98e",
   "bibliography_inputs": {
-    "references.yaml": "8fbd54629fa387d25018605a5c442ca63143b3f0f4e4f9bb9e23bb936161173d"
+    "references.yaml": "38eca7eb96898bb981eca503c00b872b715260c21ae1437f0622f366f0f6a98e"
   },
   "entries": [
     {
@@ -59,7 +59,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:40.009648+00:00",
+      "fetched_at": "2026-12-02T19:05:42.831388+00:00",
       "record_sha256": "c95f640c1dea06f2080f54fa4a9de72d05944f7abdb15c1738595575435ef5dc",
       "suggestions": [],
       "message": "identity matches"
@@ -70,7 +70,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:40.493084+00:00",
+      "fetched_at": "2026-12-02T19:05:43.845466+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -81,12 +81,12 @@
           "registry": "Crossref"
         },
         {
-          "DOI": "10.1002/malq.v13:6",
+          "DOI": "10.1002/malq.v13:15",
           "title": null,
           "registry": "Crossref"
         },
         {
-          "DOI": "10.1002/malq.v13:15",
+          "DOI": "10.1002/malq.v13:6",
           "title": null,
           "registry": "Crossref"
         }
@@ -148,7 +148,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:41.087191+00:00",
+      "fetched_at": "2026-12-02T19:05:44.520539+00:00",
       "record_sha256": "29c0340bc19923fb16e5e0519776d097d84d147eabf5fe92ce8eb9f71a9677a8",
       "suggestions": [],
       "message": "different fields: page"
@@ -159,7 +159,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:41.917435+00:00",
+      "fetched_at": "2026-12-02T19:05:45.379647+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -242,7 +242,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:42.528971+00:00",
+      "fetched_at": "2026-12-02T19:05:46.031063+00:00",
       "record_sha256": "bcdc7a4530a681f5c080e5d41f0d7a870fe979dffd47c275830e1ca8d16be621",
       "suggestions": [],
       "message": "identity matches"
@@ -253,7 +253,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:43.175744+00:00",
+      "fetched_at": "2026-12-02T19:05:46.536944+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -334,7 +334,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:43.811235+00:00",
+      "fetched_at": "2026-12-02T19:05:47.104746+00:00",
       "record_sha256": "954c2c367ee0aabc7dfbb86cb257811dc611d589fe49f29ad09194a5ca3d3128",
       "suggestions": [],
       "message": "identity matches"
@@ -394,7 +394,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:44.372052+00:00",
+      "fetched_at": "2026-12-02T19:05:47.763711+00:00",
       "record_sha256": "adb78853787d5b4ae170d5c410c5b588f77745f25bb58a4dededc749b5681a44",
       "suggestions": [],
       "message": "identity matches"
@@ -453,7 +453,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:44.960212+00:00",
+      "fetched_at": "2026-12-02T19:05:48.412177+00:00",
       "record_sha256": "903b6893818ad402b689b9840dc0a16215afd417aaaeade7fde0fb2d3b4c36ca",
       "suggestions": [],
       "message": "identity matches"
@@ -464,7 +464,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:45.512364+00:00",
+      "fetched_at": "2026-12-02T19:05:48.857917+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -498,9 +498,31 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:47.341510+00:00",
+      "fetched_at": "2026-12-02T19:05:49.407681+00:00",
       "record_sha256": null,
-      "suggestions": [],
+      "suggestions": [
+        {
+          "DOI": "10.7146/brics.v8i35.21695",
+          "title": [
+            "A General Schema for Constructing One-Point Bases in the Lambda Calculus"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1016/j.ipl.2003.12.005",
+          "title": [
+            "A construction of one-point bases in extended lambda calculi"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.7146/brics.v2i38.21672",
+          "title": [
+            "Gödelisation in the lambda-Calculus"
+          ],
+          "registry": "Crossref"
+        }
+      ],
       "message": "no DOI; identity reviewed by the referee",
       "unverified_reason": "no_doi"
     },
@@ -560,7 +582,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:47.890172+00:00",
+      "fetched_at": "2026-12-02T19:05:49.985600+00:00",
       "record_sha256": "46664f3a473d99f92cb5dcb88798258dc5ac3c1ff17ba49e090adf54d40002e5",
       "suggestions": [],
       "message": "different fields: container-title, volume"
@@ -619,7 +641,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:48.421967+00:00",
+      "fetched_at": "2026-12-02T19:05:50.616776+00:00",
       "record_sha256": "136a46d794138f09186851047def616db8336c2d856cb25404492530522c628c",
       "suggestions": [],
       "message": "identity matches"
@@ -678,7 +700,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:48.987011+00:00",
+      "fetched_at": "2026-12-02T19:05:51.262980+00:00",
       "record_sha256": "e30becb6b6bbca2b8998035d2b6c4e7bb041b1b595c03cfdd4829936f445d82d",
       "suggestions": [],
       "message": "identity matches"
@@ -738,7 +760,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:49.535353+00:00",
+      "fetched_at": "2026-12-02T19:05:51.926774+00:00",
       "record_sha256": "951ebdfebad28cf53969ebc5e1f6a5b7de5a3a551da9a5cf874aa5e16bbed1fe",
       "suggestions": [],
       "message": "different fields: container-title, volume"
@@ -749,7 +771,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:50.357795+00:00",
+      "fetched_at": "2026-12-02T19:05:52.576341+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -783,7 +805,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:50.898159+00:00",
+      "fetched_at": "2026-12-02T19:05:53.138618+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -817,7 +839,7 @@
       "outcome": "unverified",
       "compared_fields": {},
       "registry": null,
-      "fetched_at": "2026-12-02T18:16:51.481494+00:00",
+      "fetched_at": "2026-12-02T19:05:54.016461+00:00",
       "record_sha256": null,
       "suggestions": [
         {
@@ -899,7 +921,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:52.021544+00:00",
+      "fetched_at": "2026-12-02T19:05:54.657807+00:00",
       "record_sha256": "89209a4cd0f354ebdfc6a4bfee06bc588d0780e77d4dc7e4863f00cb0419a88f",
       "suggestions": [],
       "message": "identity matches"
@@ -958,7 +980,7 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:52.673612+00:00",
+      "fetched_at": "2026-12-02T19:05:55.287287+00:00",
       "record_sha256": "d3cc520353aa5fbba1825c3d648ff2eaa56d9486f24edd6efef3401aa81e7d21",
       "suggestions": [],
       "message": "identity matches"
@@ -1017,8 +1039,245 @@
         }
       },
       "registry": "Crossref",
-      "fetched_at": "2026-12-02T18:16:53.359176+00:00",
+      "fetched_at": "2026-12-02T19:05:56.077816+00:00",
       "record_sha256": "6320902d7715417ad0cfd18d298cdd2efca80cbb35e05b896a0d620d3e3ca560",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "bennett1989",
+      "doi": "10.1137/0218053",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Time/space trade-offs for reversible computation",
+          "registry": [
+            "Time/Space Trade-Offs for Reversible Computation"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "bennett",
+          "registry": "bennett",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1989
+          ],
+          "registry": [
+            1989,
+            1989,
+            1989,
+            2006
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "SIAM Journal on Computing",
+          "registry": [
+            "SIAM Journal on Computing"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "18",
+          "registry": "18",
+          "match": true
+        },
+        "issue": {
+          "reference": "4",
+          "registry": "4",
+          "match": true
+        },
+        "page": {
+          "reference": "766-776",
+          "registry": "766-776",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T19:05:56.704949+00:00",
+      "record_sha256": "6729da52119f2cb20a11347b88603c0732aaab291f4484bcb1fd7256cbedc255",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "lange2000",
+      "doi": "10.1006/jcss.1999.1672",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Reversible space equals deterministic space",
+          "registry": [
+            "Reversible Space Equals Deterministic Space"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "lange",
+          "registry": "lange",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2000
+          ],
+          "registry": [
+            2000,
+            2000,
+            2000
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Computer and System Sciences",
+          "registry": [
+            "Journal of Computer and System Sciences"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "60",
+          "registry": "60",
+          "match": true
+        },
+        "issue": {
+          "reference": "2",
+          "registry": "2",
+          "match": true
+        },
+        "page": {
+          "reference": "354-367",
+          "registry": "354-367",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T19:05:57.354886+00:00",
+      "record_sha256": "e3859952975e51c1c524508ba247a06eb49dd033cf2257936c3943e38c0bcb55",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "nishida2018",
+      "doi": "10.1016/j.jlamp.2017.10.003",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Reversible computation in term rewriting",
+          "registry": [
+            "Reversible computation in term rewriting"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "nishida",
+          "registry": "nishida",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2018
+          ],
+          "registry": [
+            2018,
+            2018,
+            2018
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Logical and Algebraic Methods in Programming",
+          "registry": [
+            "Journal of Logical and Algebraic Methods in Programming"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "94",
+          "registry": "94",
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "128-149",
+          "registry": "128-149",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T19:05:58.029546+00:00",
+      "record_sha256": "5af9a7ac1db532f03d4a700f61c350747ccbf7a51edd2d818f178e31bd72c2c2",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "abramsky2005",
+      "doi": "10.1016/j.tcs.2005.07.002",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "A structural approach to reversible computation",
+          "registry": [
+            "A structural approach to reversible computation"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "abramsky",
+          "registry": "abramsky",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2005
+          ],
+          "registry": [
+            2005,
+            2005,
+            2005
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Theoretical Computer Science",
+          "registry": [
+            "Theoretical Computer Science"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "347",
+          "registry": "347",
+          "match": true
+        },
+        "issue": {
+          "reference": "3",
+          "registry": "3",
+          "match": true
+        },
+        "page": {
+          "reference": "441-464",
+          "registry": "441-464",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T19:05:58.715123+00:00",
+      "record_sha256": "d10b7d1ba7a45d1550ea216b8d8e32d365a6c9d899812f5122e60dbd0cd26ba7",
       "suggestions": [],
       "message": "identity matches"
     }

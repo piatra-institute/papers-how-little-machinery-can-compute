@@ -1,43 +1,7 @@
 schema: 1
-coverage: pending
-reviewed_manuscript_sha256: null
+coverage: reviewed
+reviewed_manuscript_sha256: 75efdf77b09899c5042eb8f320939f6bbea0131d1f174cb15240b3ec72ccc0cd
 claims:
-- id: abstract-rule-count
-  kind: computation
-  passage: An exhaustive bounded search over 165,744 single rules found identity witnesses only for collapsing rules, $S$ witnesses only for duplicating rules, and no rule with both.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /one_rule/counts/rules
-    reported: 165,744
-    scale: 1
-    decimals: 0
-    units: rules enumerated
-    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
-- id: abstract-run-count
-  kind: computation
-  passage: These statements held on every rewrite of 23,592 runs of 2,248 small machines.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/runs
-    reported: 23,592
-    scale: 1
-    decimals: 0
-    units: runs
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: abstract-machine-count
-  kind: computation
-  passage: These statements held on every rewrite of 23,592 runs of 2,248 small machines.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/machines
-    reported: 2,248
-    scale: 1
-    decimals: 0
-    units: machines
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
 - id: iota-k-steps
   kind: computation
   passage: In our recorded run, with the rules $\iota x \to xSK$, $Kxy \to x$ and $Sxyz \to xz(yz)$, normal-order reduction takes $\iota(\iota(\iota\iota))ab$ to $a$ in 10 steps and $\iota(\iota(\iota(\iota\iota)))abc$ to $ac(bc)$ in 12 steps.
@@ -254,198 +218,6 @@ claims:
     decimals: 0
     units: rules
     conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search; identity_noncollapsing and s_nonduplicating are also 0 in the results
-- id: class1-states
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/0/states
-    reported: '1'
-    scale: 1
-    decimals: 0
-    units: states
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class1-letters
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/0/working_letters
-    reported: '2'
-    scale: 1
-    decimals: 0
-    units: working letters
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class1-machines
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/0/machines
-    reported: '224'
-    scale: 1
-    decimals: 0
-    units: machines
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class2-states
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/1/states
-    reported: '2'
-    scale: 1
-    decimals: 0
-    units: states
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class2-letters
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/1/working_letters
-    reported: '1'
-    scale: 1
-    decimals: 0
-    units: working letters
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class2-machines
-  kind: computation
-  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/1/machines
-    reported: 2,024
-    scale: 1
-    decimals: 0
-    units: machines
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: initial-cells
-  kind: computation
-  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /max_initial_working_cells
-    reported: '2'
-    scale: 1
-    decimals: 0
-    units: working cells
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class1-configs
-  kind: computation
-  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/0/initial_configurations
-    reported: '24'
-    scale: 1
-    decimals: 0
-    units: starting configurations
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: class2-configs
-  kind: computation
-  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_classes/1/initial_configurations
-    reported: '9'
-    scale: 1
-    decimals: 0
-    units: starting configurations
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: max-rewrites
-  kind: computation
-  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /max_rewrites_per_run
-    reported: '10'
-    scale: 1
-    decimals: 0
-    units: rewrites
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: total-machines
-  kind: computation
-  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/machines
-    reported: 2,248
-    scale: 1
-    decimals: 0
-    units: machines
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: total-runs
-  kind: computation
-  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/runs
-    reported: 23,592
-    scale: 1
-    decimals: 0
-    units: runs
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: total-rewrites
-  kind: computation
-  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/rewrites_checked
-    reported: 143,424
-    scale: 1
-    decimals: 0
-    units: rewrites
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: total-violations
-  kind: computation
-  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/violations
-    reported: '0'
-    scale: 1
-    decimals: 0
-    units: violations
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: vp-machines
-  kind: computation
-  passage: Of the machines, 2,228 have a right side containing all six variables, and for these the reconstruction of clause (c) recovered the previous term exactly in all 142,656 rewrites where it applied.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/variable_preserving_machines
-    reported: 2,228
-    scale: 1
-    decimals: 0
-    units: machines
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
-- id: injective-steps
-  kind: computation
-  passage: Of the machines, 2,228 have a right side containing all six variables, and for these the reconstruction of clause (c) recovered the previous term exactly in all 142,656 rewrites where it applied.
-  evidence:
-    file: simulation/output/results.json
-    run_id: main
-    pointer: /dauchet_totals/injective_steps
-    reported: 142,656
-    scale: 1
-    decimals: 0
-    units: rewrites
-    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run; inverse_checked equals injective_steps
 - id: ex-states
   kind: computation
   passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
@@ -582,18 +354,6 @@ claims:
   kind: interpretation
   passage: If a rule set $R$ is combinatorially complete, then $R$ contains a collapsing rule and a duplicating rule, and these are different rules.
   rationale: Proved in the text; formal proofs complete_needs_two_rules and no_single_rule_complete in lean/OneRule.lean compile under Lean 4.15.0 with only standard axioms.
-- id: prop-b
-  kind: interpretation
-  passage: 'If the right side contains all six variables, which holds whenever $M$ has an instruction that does not read an end marker, then each rewrite is injective on reachable terms: the previous term is the current one with the deepest $V$-subtree replaced by the left side instantiated with the values read from that subtree.'
-  rationale: Proved in the text from contractum_determines_redex (Lean) and the nesting of V nodes; checked on every applicable rewrite of the recorded run.
-- id: bennett-analogy
-  kind: interpretation
-  passage: 'Dauchet''s rule performs the first stage automatically: the failed candidates and the chain of $V$-nodes are the saved history, and the rule never erases them.'
-  rationale: Interpretive comparison between Proposition B(c) and the first stage of Bennett's construction as described in his abstract.
-- id: physical-moral
-  kind: interpretation
-  passage: A physical system that implements a one-rule rewriting system computes universally only to the extent that it supplies the unbounded, history-keeping memory the rule assumes.
-  rationale: Follows from Proposition B and the finite memory bounds discussed by Lloyd; makes no claim about any specific physical system.
 - id: rule110-name
   kind: definition
   passage: Cook's proof that the elementary cellular automaton Rule 110 is universal illustrates the second criterion for a single local update rule, with an initial configuration prepared from periodic backgrounds [@cook2004].
@@ -613,8 +373,8 @@ claims:
     citation_id: vanheijenoort1967
     locator: pp. 360-362
     depth: fulltext
-    verified: false
-    verification_note: 'Read the English translation (author-hosted course PDF of the van Heijenoort reprint): names of the five functions on p. 360, defining equation of C on p. 361, of S on p. 362. The German original was identified via Crossref only.'
+    verified: true
+    verification_note: 'Read the English translation (author-hosted course PDF of the van Heijenoort reprint): names of the five functions on p. 360, defining equation of C on p. 361, of S on p. 362. The German original was identified via Crossref only. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected the definitions of C and S on printed pp. 361–362 of the [English translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). They give the stated equations.'
     quote: And by now letting a, too, be variable we obtain (Cx)y= x, or Cxy = x, as the defining equation of the constancy function C.
 - id: schonfinkel-j
   kind: source
@@ -623,8 +383,8 @@ claims:
     citation_id: vanheijenoort1967
     locator: p. 366, section 6
     depth: fulltext
-    verified: false
-    verification_note: Read section 6 of the translation, including the definitions JC = U, JS = C, Jx = S.
+    verified: true
+    verification_note: 'Read section 6 of the translation, including the definitions JC = U, JS = C, Jx = S. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected §6, printed p. 366, of the [translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf): the J construction and its dismissal are present.'
     quote: which in fact accomplishes the reduction. But on account of its obvious arbitrariness it is probably without any real significance.
 - id: quine-set-theory
   kind: source
@@ -633,8 +393,8 @@ claims:
     citation_id: vanheijenoort1967
     locator: p. 357, introduction by Quine
     depth: fulltext
-    verified: false
-    verification_note: Read the introduction in the same PDF.
+    verified: true
+    verification_note: "Read the introduction in the same PDF. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected Quine's introduction, printed p. 357, in the [same volume extract](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). It explicitly connects this elimination of variables with set-theoretic difficulties."
     quote: a consequence is that the analysis of the variable, so important a result of Schonfinkel's construction, remains all bound up with the perplexities of set theory.
 - id: barker-iota
   kind: source
@@ -643,8 +403,8 @@ claims:
     citation_id: barker2001
     locator: Section 1, Iota
     depth: fulltext
-    verified: false
-    verification_note: Read the Internet Archive capture of 15 December 2002 of the page; it gives the semantics of i as ^x.xSK and the counts of 4 and 5 symbols for K and S. The reductions were also checked in the recorded run.
+    verified: true
+    verification_note: "Read the Internet Archive capture of 15 December 2002 of the page; it gives the semantics of i as ^x.xSK and the counts of 4 and 5 symbols for K and S. The reductions were also checked in the recorded run. Independent check (gpt-6-astra, 2026-12-02, fulltext): Retrieved and read §1 of [Barker's archived page](https://web.archive.org/web/20021215002306/http://ling.ucsd.edu/~barker/Iota/), including the semantics and the displayed I, K and S derivations."
 - id: fokker-x
   kind: source
   passage: Fokker constructed $X = \lambda f.fS(\lambda xyz.x)$, from which $XX = K$ and $X(XX) = S$ [@fokker1992].
@@ -652,8 +412,8 @@ claims:
     citation_id: fokker1992
     locator: Abstract
     depth: abstract
-    verified: false
-    verification_note: Read the Crossref abstract (a single closed lambda-expression generating all lambda-expressions). The formula of X is taken from Barker's page, which quotes Fokker; the paper itself was not accessible. The two reductions were checked in the recorded run.
+    verified: true
+    verification_note: "Read the Crossref abstract (a single closed lambda-expression generating all lambda-expressions). The formula of X is taken from Barker's page, which quotes Fokker; the paper itself was not accessible. The two reductions were checked in the recorded run. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected §2 and Theorem 3, printed pp. 2–3, of [Fokker's 1989 technical report](https://ics-archive.science.uu.nl/research/techreps/repo/CS-1989/1989-14.pdf). It gives the exact X and both identities. This checks the earlier report, not the 1992 journal typesetting."
 - id: goldberg-schema
   kind: source
   passage: Goldberg gives a general schema that packages any finite set of terms into a single generator [@goldberg2001].
@@ -661,8 +421,8 @@ claims:
     citation_id: goldberg2001
     locator: Abstract and section 4
     depth: fulltext
-    verified: false
-    verification_note: 'Read the BRICS report PDF: abstract, Example 3.3(iii) (X = lambda x.xSK as a one-point basis) and section 4 (the construction).'
+    verified: true
+    verification_note: 'Read the BRICS report PDF: abstract, Example 3.3(iii) (X = lambda x.xSK as a one-point basis) and section 4 (the construction). Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected the abstract and §4, Theorem 4.1, of the [BRICS report](https://www.brics.dk/RS/01/35/BRICS-RS-01-35.pdf). Its construction covers recursively enumerable sets under stated restrictions, including every finite set used in the manuscript''s claim.'
 - id: bellot-craig
   kind: source
   passage: Bellot reports that André Chauvin found the proof given there to be incomplete, and gives a short proof whose first lemma is that a single proper combinator capable of defining the identity must be a projection, $Qx_1 \cdots x_n \to x_j$ [@bellot1985].
@@ -670,8 +430,8 @@ claims:
     citation_id: bellot1985
     locator: 'Publisher online extract: definitions, theorem statement and first lemma'
     depth: abstract
-    verified: false
-    verification_note: Read the publisher's first-page extract on Cambridge Core, which states the definitions, the theorem and Lemma 1 and cites Curry and Feys (1958, with two sections by W. Craig) and Chauvin's handwritten notes. The rest of the proof was not inspected.
+    verified: true
+    verification_note: "Read the publisher's first-page extract on Cambridge Core, which states the definitions, the theorem and Lemma 1 and cites Curry and Feys (1958, with two sections by W. Craig) and Chauvin's handwritten notes. The rest of the proof was not inspected. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read the [publisher's first-page extract](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/a-new-proof-for-craigs-theorem/888D7384A22A933DF532B8F9115EB07F): Chauvin's objection, definitions, Craig's theorem, Lemma 1 and its opening identity argument. The remainder of the proof was unavailable."
     quote: Craig's theorem is a result about the cardinality of a proper basis for the theory of combinators. Its proof given in [3] was shown to be incomplete by André Chauvin [2].
 - id: broda-damas
   kind: source
@@ -680,8 +440,8 @@ claims:
     citation_id: brodadamas1997
     locator: Abstract
     depth: abstract
-    verified: false
-    verification_note: Read the Crossref abstract.
+    verified: true
+    verification_note: 'Read the Crossref abstract. Independent check (gpt-6-astra, 2026-12-02, abstract): Read the [publisher abstract](https://www.cambridge.org/core/journals/journal-of-functional-programming/article/on-combinatory-complete-sets-of-proper-combinators/0303D13A5B4E8160B9FEC85D514B18F9), which explicitly states decidability for the linear and affine cases.'
 - id: waldmann-s
   kind: source
   passage: Waldmann showed that ground terms built from $S$ alone admit no loops and that normalization of such terms is decidable [@waldmann2000]
@@ -689,8 +449,8 @@ claims:
     citation_id: waldmann2000
     locator: Abstract
     depth: abstract
-    verified: false
-    verification_note: Read the abstract via Semantic Scholar (absence of ground loops, decision procedure for normalization of S-terms).
+    verified: true
+    verification_note: 'Read the abstract via Semantic Scholar (absence of ground loops, decision procedure for normalization of S-terms). Independent check (gpt-6-astra, 2026-12-02, abstract): Read the journal abstract exposed in the indexed [article PDF](https://core.ac.uk/download/pdf/82822105.pdf). It states absence of ground loops and a decision procedure for existence of normal forms. The proofs were not inspected.'
 - id: rtaloop-s
   kind: source
   passage: whether convertibility of $S$-terms is decidable has been open since Barendregt posed it [@rtaloop97]
@@ -698,8 +458,8 @@ claims:
     citation_id: rtaloop97
     locator: Problem 97 statement
     depth: fulltext
-    verified: false
-    verification_note: Read the problem source file on the RTA List of Open Problems site; the list states the problem as open. No later resolution was searched beyond this page.
+    verified: true
+    verification_note: 'Read the problem source file on the RTA List of Open Problems site; the list states the problem as open. No later resolution was searched beyond this page. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read [RTA Problem 97](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/97.html), including its ground-term convertibility question and Barendregt attribution. A supplementary search found no resolution; the historical listing alone cannot guarantee current unresolved status.'
 - id: rtaloop-statman
   kind: source
   passage: Statman's related question about proper combinators of order below three is also listed as open [@rtaloop96; @statman2000].
@@ -707,8 +467,8 @@ claims:
     citation_id: rtaloop96
     locator: Problem 96 statement
     depth: fulltext
-    verified: false
-    verification_note: Read the problem source file; it asks whether the word problem for all proper combinators of order smaller than 3 is decidable and points to Statman (2000) for related results. Statman's paper itself was not accessible.
+    verified: true
+    verification_note: "Read the problem source file; it asks whether the word problem for all proper combinators of order smaller than 3 is decidable and points to Statman (2000) for related results. Statman's paper itself was not accessible. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read [RTA Problem 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html). It asks the stated order-below-three question and cites Statman 2000. The claim that it is listed as open is supported; Statman's full paper was not inspected."
 - id: cook-rule110
   kind: source
   passage: Cook's proof that the elementary cellular automaton Rule 110 is universal illustrates the second criterion for a single local update rule, with an initial configuration prepared from periodic backgrounds [@cook2004].
@@ -716,8 +476,8 @@ claims:
     citation_id: cook2004
     locator: Abstract; Figure 2 caption
     depth: fulltext
-    verified: false
-    verification_note: Read the Crossref abstract and the Figure 2 caption in the publisher PDF (glider system emulating a cyclic tag system with periodic glider sequences entering from both sides). The full proof was not checked.
+    verified: true
+    verification_note: "Read the Crossref abstract and the Figure 2 caption in the publisher PDF (glider system emulating a cyclic tag system with periodic glider sequences entering from both sides). The full proof was not checked. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected the overview, §2.3 and Figure 2 discussion on pp. 9–11 of [Cook's paper](https://content.wolfram.com/sites/13/2018/02/15-1-1.pdf). These support universality through encoding and periodic backgrounds. The complete construction was not independently proved."
     quote: The gliders coming from the right are a periodic sequence, as are the ones on the left.
 - id: bennett-stages
   kind: source
@@ -726,8 +486,8 @@ claims:
     citation_id: bennett1973
     locator: Abstract
     depth: abstract
-    verified: false
-    verification_note: Read the abstract by OCR of the scanned first page.
+    verified: true
+    verification_note: 'Read the abstract by OCR of the scanned first page. Independent check (gpt-6-astra, 2026-12-02, fulltext): Retrieved and read the abstract and introduction of [Bennett 1973](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html), including history saving, output copying and reversible cleanup.'
     quote: In the first stage of its computation the logically reversible automaton parallels the corresponding irreversible automaton, except that it saves all intermediate results, thereby avoiding the irreversible operation of erasure.
 - id: landauer-kt
   kind: source
@@ -736,8 +496,8 @@ claims:
     citation_id: landauer1961
     locator: Abstract
     depth: abstract
-    verified: false
-    verification_note: Read the abstract by OCR of the scanned first page of the 2000 reprint.
+    verified: true
+    verification_note: "Read the abstract by OCR of the scanned first page of the 2000 reprint. Independent check (gpt-6-astra, 2026-12-02, abstract): Read the abstract on printed p. 183 of [Landauer's article](https://cqi.inf.usi.ch/qic/61_Landauer.pdf). It makes the attributed order-kT argument, qualified there as typical."
     quote: This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per machine cycle, typically of the order of kT for each irreversible function.
 - id: lloyd-bounds
   kind: source
@@ -746,8 +506,8 @@ claims:
     citation_id: lloyd2000
     locator: Sections on energy and on entropy; arXiv preprint quant-ph/9908043
     depth: fulltext
-    verified: false
-    verification_note: Read the arXiv preprint of the Nature article; the version of record was identified via Crossref only.
+    verified: true
+    verification_note: "Read the arXiv preprint of the Nature article; the version of record was identified via Crossref only. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected §§1.3 and 2 of [Lloyd's preprint](https://arxiv.org/pdf/quant-ph/9908043), including the energy bound on operation rate and the entropy bound on memory."
 - id: lloyd-landauer
   kind: source
   passage: Lloyd's account states the precise form as at least $k_B \ln 2$ of entropy for each bit of information lost [@lloyd2000].
@@ -755,9 +515,485 @@ claims:
     citation_id: lloyd2000
     locator: Box on the role of thermodynamics in computation; arXiv preprint
     depth: fulltext
-    verified: false
-    verification_note: Read the box in the arXiv preprint.
+    verified: true
+    verification_note: 'Read the box in the arXiv preprint. Independent check (gpt-6-astra, 2026-12-02, fulltext): Read the thermodynamics box on preprint pp. 8–9 in [Lloyd](https://arxiv.org/pdf/quant-ph/9908043). It distinguishes information moved into observable storage from information lost into unobservable degrees of freedom and gives the stated entropy bound.'
     quote: if it goes into unobservable degrees of freedom such as the microscopic motion of molecules it results in an increase of entropy of at least kB ln 2.
+- id: abstract-rule-count
+  kind: computation
+  passage: An exhaustive bounded search over 165,744 single rules found no rule with both an identity witness and an $S$ witness.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/rules
+    reported: 165,744
+    scale: 1
+    decimals: 0
+    units: rules enumerated
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: abstract-run-count
+  kind: computation
+  passage: The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/runs
+    reported: 150,192
+    scale: 1
+    decimals: 0
+    units: runs
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: abstract-machine-count
+  kind: computation
+  passage: The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/machines
+    reported: 16,023
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: abstract-vp-machines
+  kind: computation
+  passage: The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/variable_preserving_machines
+    reported: 16,003
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: abstract-nonvp-machines
+  kind: computation
+  passage: The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/non_variable_preserving_with_first_step_collision
+    reported: '20'
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run; every non-variable-preserving machine has a first-step collision
+- id: class1-states
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/states
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: states
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class1-letters
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/working_letters
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: working letters
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class1-machines
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/machines
+    reported: '399'
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class2-states
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/states
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: states
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class2-letters
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/working_letters
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: working letters
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class2-machines
+  kind: computation
+  passage: The run enumerates every deterministic machine with a nonempty instruction table, 1 state and 2 working letters, 399 machines, and every such machine with 2 states and 1 working letter, 15,624 machines, including every choice of outward or inward move at the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/machines
+    reported: 15,624
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: initial-cells
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /max_initial_working_cells
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: working cells
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class1-configs
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/initial_configurations
+    reported: '24'
+    scale: 1
+    decimals: 0
+    units: starting configurations
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: class2-configs
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/initial_configurations
+    reported: '9'
+    scale: 1
+    decimals: 0
+    units: starting configurations
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: max-rewrites
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /max_rewrites_per_run
+    reported: '10'
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: total-machines
+  kind: computation
+  passage: Over 16,023 machines and 150,192 runs, 988,438 rewrites were checked against the redex count, the depth, the interpreter, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/machines
+    reported: 16,023
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: total-runs
+  kind: computation
+  passage: Over 16,023 machines and 150,192 runs, 988,438 rewrites were checked against the redex count, the depth, the interpreter, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/runs
+    reported: 150,192
+    scale: 1
+    decimals: 0
+    units: runs
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: total-rewrites
+  kind: computation
+  passage: Over 16,023 machines and 150,192 runs, 988,438 rewrites were checked against the redex count, the depth, the interpreter, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/rewrites_checked
+    reported: 988,438
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: total-violations
+  kind: computation
+  passage: Over 16,023 machines and 150,192 runs, 988,438 rewrites were checked against the redex count, the depth, the interpreter, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/violations
+    reported: '0'
+    scale: 1
+    decimals: 0
+    units: violations
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: inward-runs
+  kind: computation
+  passage: In 52,852 runs the head moved inward from an end marker onto a working cell at least once.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/runs_with_inward_marker_move
+    reported: 52,852
+    scale: 1
+    decimals: 0
+    units: runs
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run; counted by the independent tape interpreter
+- id: vp-total
+  kind: computation
+  passage: Of the 16,023 machines, 16,003 have a right side containing all six variables, and for these the reconstruction recovered the previous term exactly in all 987,670 of their rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/machines
+    reported: 16,023
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: vp-machines
+  kind: computation
+  passage: Of the 16,023 machines, 16,003 have a right side containing all six variables, and for these the reconstruction recovered the previous term exactly in all 987,670 of their rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/variable_preserving_machines
+    reported: 16,003
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run
+- id: injective-steps
+  kind: computation
+  passage: Of the 16,023 machines, 16,003 have a right side containing all six variables, and for these the reconstruction recovered the previous term exactly in all 987,670 of their rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/injective_steps
+    reported: 987,670
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run; equals variable_preserving_rewrites and inverse_checked
+- id: nonvp-machines
+  kind: computation
+  passage: The other 20 machines consist only of tape-extension instructions of a single kind, and for each of them two different starting configurations give the same term after the first rewrite, so without the hypothesis the step is not injective.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/non_variable_preserving_with_first_step_collision
+    reported: '20'
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, inward and outward moves at end markers, at most 10 rewrites per run; non_variable_preserving_machines is also 20
+- id: prop-b
+  kind: interpretation
+  passage: 'If the right side contains all six variables, which holds whenever $M$ has an instruction that does not extend the tape, then each rewrite is injective on reachable terms: the previous term is the current one with the deepest $V$-subtree replaced by the left side instantiated with the values read from that subtree.'
+  rationale: Proved in the text from contractum_determines_redex (Lean) and the nesting of V nodes; checked on every rewrite of every variable-preserving machine in the recorded run; fails for every non-variable-preserving machine enumerated.
+- id: bennett-analogy
+  kind: interpretation
+  passage: 'Under the hypothesis of clause (c), Dauchet''s rule needs no separate trace: it is non-erasing, so there are no bindings to record; it is the only rule, so the rule label is redundant; and the deepest $V$ marks the position of the last step inside the term itself.'
+  rationale: 'Construction-specific increment over trace-based reversible rewriting (Nishida, Palacios and Vidal): rule identity and position are recoverable from the term itself; follows from Proposition B(a) and (c).'
+- id: physical-moral
+  kind: interpretation
+  passage: A physical system that implements this one-rule construction literally, keeping every rewrite's output, computes universally only to the extent that it supplies memory growing with the number of steps; a system that reclaims the history reversibly pays instead in additional time.
+  rationale: Restricted to the explicit tree or shared-graph representation of this construction; the alternative follows from Bennett (1973, 1989) and Lange, McKenzie and Tapp (2000).
+- id: history-not-general
+  kind: interpretation
+  passage: A history that grows linearly with time is therefore a property of this construction and its representation, and reversible computation in general does not require it.
+  rationale: Follows from the cited reversible simulations with smaller space.
+- id: program-location
+  kind: interpretation
+  passage: With a fixed universal machine the rule is fixed, and the program of the simulated machine is part of the input tape.
+  rationale: Fixing a universal machine in the compilation gives a fixed rule; the simulated program is encoded in the initial configuration.
+- id: nishida-trace
+  kind: source
+  passage: Nishida, Palacios and Vidal make term rewriting reversible by pairing each term with a trace that records, for every step, the rule used, the position and the bindings of the variables the rule erases; for a non-erasing rule no bindings are recorded [@nishida2018, sec. 3.1].
+  evidence:
+    citation_id: nishida2018
+    locator: Section 3.1, Definition 3 and footnote 2 (author-hosted manuscript)
+    depth: fulltext
+    verified: true
+    verification_note: 'Read section 3.1 of the author-hosted manuscript; the version of record was identified via Crossref only. Independent check (gpt-6-astra, 2026-12-02, fulltext): Crossref matched all supplied bibliographic fields. Inspected §3.1, Definition 3 and footnote 2 of the [author-hosted manuscript](https://gvidal.webs.upv.es/confs/jlamp17/paper.pdf): rule label, position and erased-variable bindings are recorded; the substitution is empty for non-erasing rules.'
+    quote: Note that if a rule l → r is non-erasing, i.e., Var(l) = Var(r), then σ = id.
+- id: abramsky-automata
+  kind: source
+  passage: Abramsky maps functional programs compositionally into automata that are reversible by construction, with size linear in the program [@abramsky2005].
+  evidence:
+    citation_id: abramsky2005
+    locator: Abstract
+    depth: abstract
+    verified: true
+    verification_note: "Read the abstract via Semantic Scholar; full text not read. Independent check (gpt-6-astra, 2026-12-02, abstract): Crossref matched all supplied bibliographic fields. Read the [author's arXiv abstract](https://arxiv.org/abs/1111.7154), which explicitly states compositional compilation into reversible automata with size linear in the functional term."
+    quote: We show how high-level functional programs can be mapped compositionally (i.e. in a syntax-directed fashion) into a simple kind of automata which are immediately seen to be reversible.
+- id: bennett-tradeoff
+  kind: source
+  passage: Bennett later traded time for space, simulating a machine that uses time $T$ and space $S$ reversibly in time $O(T^{1+\varepsilon})$ and space $O(S \log T)$ [@bennett1989]
+  evidence:
+    citation_id: bennett1989
+    locator: Abstract
+    depth: abstract
+    verified: true
+    verification_note: 'Read the abstract in the Crossref record. Independent check (gpt-6-astra, 2026-12-02, abstract): Read the abstract in the [Crossref record](https://api.crossref.org/works/10.1137/0218053), whose bibliographic fields match. It states the reported time and space bounds for every fixed positive epsilon.'
+- id: lange-space
+  kind: source
+  passage: Lange, McKenzie and Tapp gave a reversible simulation in space $O(S)$ [@lange2000].
+  evidence:
+    citation_id: lange2000
+    locator: Abstract (public preprint)
+    depth: abstract
+    verified: true
+    verification_note: 'Read the abstract and introduction of the public preprint; the version of record was identified via Crossref only. Independent check (gpt-6-astra, 2026-12-02, fulltext): Crossref matched all supplied bibliographic fields. Retrieved and read the abstract and introduction of the [public preprint](https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/LMT_ReversibleSpace.pdf). They establish space-preserving reversible simulation and describe its potentially exponential time cost.'
+    quote: This paper describes the simulation of an S (n) space-bounded deterministic Turing machine by a reversible Turing machine operating in space S (n).
+- id: abstract-summary
+  kind: interpretation
+  passage: 'Schönfinkel''s combinators replace bound variables and turn substitution into local rewriting. We separate four readings of "only one operation": application as the sole operation; a single generator, such as Barker''s iota or Fokker''s $X$; a single proper combinator, which Craig''s theorem excludes; and a single rewrite rule of arbitrary shape, which Dauchet showed can simulate any Turing machine through an encoding. We prove that every combinatorially complete rule set contains a collapsing rule and a duplicating rule, and that these are distinct. Hence no single rewrite rule, of any shape and over any number of constants, is combinatorially complete, while one constant and two rules suffice. The proof, extending Bellot''s argument, is checked in Lean. An exhaustive bounded search over 165,744 single rules found no rule with both an identity witness and an $S$ witness. For Dauchet''s construction we derive the exact growth of the term at each rewrite and show that, when the rule keeps all its variables, each rewrite is injective on reachable terms, so the term stores its own history without a separate trace. The accounting held on every rewrite of 150,192 runs of 16,023 small machines; injectivity held for all 16,003 machines that satisfy its hypothesis and failed for each of the other 20. The growing history belongs to this construction and its explicit representation: reversible simulations can reclaim it, and only bits actually erased incur Landauer''s cost. The search and the machine classes are finite; the general claims rest on the proofs.'
+  rationale: 'Summary of the paper: four readings defined in the section on meanings; one-constant two-rule minimum is the statement of Theorem A and its sharpness; numerals bound separately.'
+- id: schonfinkel-currying
+  kind: source
+  passage: 'Schönfinkel''s paper on the building blocks of logic set out to remove variables from logical notation altogether [@schonfinkel1924]. Its device is to treat every function as a function of one argument, so that a function of two arguments becomes a function that returns a function, and to take application as the only operation. Two specific functions then carry the work that bound variables used to do. The constancy function $C$, now written $K$, satisfies $Kxy = x$, and the fusion function $S$ satisfies $Sxyz = xz(yz)$ [@vanheijenoort1967, pp. 360-362]. Application associates to the left, so $Kxy$ abbreviates $(Kx)y$: $K$ is applied to $x$, and the resulting function is applied to $y$. Writing $K(xy)$ would instead apply $K$ to the single argument $xy$, which is a different term. The modern notation $Kxy \to x$ adds a direction: the equation is read as a rule that replaces any instance of the left side by the corresponding instance of the right side, and never the reverse.'
+  evidence:
+    citation_id: vanheijenoort1967
+    locator: pp. 356-362
+    depth: fulltext
+    verified: true
+    verification_note: 'Read the translation: one operation of application and functions of one argument (Quine''s introduction, p. 356); C and S, pp. 361-362. Independent check (gpt-6-astra, 2026-12-02, fulltext): Inspected Quine''s introduction and §§2–3 of the [English translation](https://sites.pitt.edu/~rbrandom/Courses/2024%20Philosophy%20of%20Language/Texts/Quine%20on%20Schonfinkel-OnTheBuildingBlocksOfMathematicalLogic.pdf). They support variable elimination, currying, application and its association convention, and the C and S equations. Directed rewriting is explicitly introduced as the manuscript''s modern convention.'
+- id: rewriting-vs-substitution
+  kind: interpretation
+  passage: 'The direction is what turns logic into machinery. In the $\lambda$-calculus, applying $\lambda x.M$ to $A$ requires substituting $A$ for the bound variable $x$ throughout $M$, renaming other bound variables when they would capture free variables of $A$. In combinatory logic there are no binders. A computation step finds a subterm matching a fixed pattern, such as $S$ followed by three arbitrary terms, and replaces it by a fixed rearrangement of those terms. Nothing outside the matched subterm is inspected, and no renaming is needed. Curry developed this into a formal system [@curry1930], and the standard translation from $\lambda$-terms into $S$ and $K$ is bracket abstraction: $[x]x = SKK$, $[x]M = KM$ when $x$ does not occur in $M$, and $[x](MN) = S([x]M)([x]N)$ [@hindley2008]. For every term $M$ and argument $A$, $([x]M)A$ reduces to $M$ with $A$ in place of $x$, so every function definable with variables is definable without them. This property is combinatory completeness.'
+  rationale: Explains why combinatory rewriting needs no renaming; "three arbitrary terms" is the arity of S in its rule.
+- id: completeness-scope
+  kind: interpretation
+  passage: 'Combinatory completeness makes $S$ and $K$ a universal programming language: every function computable by a Turing machine is represented by some combination of $S$ and $K$ acting on encoded numbers [@barendregt1984; @hindley2008]. It does not by itself make them a foundation for mathematics. Completeness is a statement about the definability of functions. Which propositions are true is a separate matter, and in Schönfinkel''s paper it was carried by a third constant, $U$, standing for incompatibility of classes, whose meaning comes from set theory; Quine''s introduction to the translation notes that the analysis of the variable therefore remains bound up with the problems of set theory [@vanheijenoort1967, p. 357].'
+  rationale: Distinguishes definability from truth; "third constant" counts U after C and S in Schoenfinkel, read in the translation.
+- id: heading-four-meanings
+  kind: definition
+  passage: Four meanings of one operation
+  rationale: Section heading naming the four readings of one operation defined in this section.
+- id: meaning-application
+  kind: definition
+  passage: 'The first meaning is one operation in Schönfinkel''s own sense: application is the only way of combining terms. Every system discussed below has this property.'
+  rationale: 'Definition of the first reading: one operation is application.'
+- id: meaning-generator
+  kind: definition
+  passage: 'The second meaning is one generator, a single closed term from which all others can be built by application. Schönfinkel proposed one himself in his final section. He defined a function $J$ by $JC = U$, $JS = C$ and $Jx = S$ for every other $x$, so that $JJ = S$, $J(JJ) = C$ and $J(J(JJ)) = U$. He dismissed it as obviously arbitrary and probably without real significance [@vanheijenoort1967, p. 366]. The objection is precise: $J$ works by testing whether its argument is literally $C$ or $S$, which no combinator does. Later one-point bases avoid the test by defining the single generator as a $\lambda$-term. Barker''s iota is $\iota = \lambda x.xSK$, with $\iota\iota = I$, $\iota(\iota(\iota\iota)) = K$ and $\iota(\iota(\iota(\iota\iota))) = S$ [@barker2001]. Fokker constructed $X = \lambda f.fS(\lambda xyz.x)$, from which $XX = K$ and $X(XX) = S$ [@fokker1992]. Goldberg gives a general schema that packages any finite set of terms into a single generator [@goldberg2001]. Each of these generators acts through other rules. In our recorded run, with the rules $\iota x \to xSK$, $Kxy \to x$ and $Sxyz \to xz(yz)$, normal-order reduction takes $\iota(\iota(\iota\iota))ab$ to $a$ in 10 steps and $\iota(\iota(\iota(\iota\iota)))abc$ to $ac(bc)$ in 12 steps. With $Xf \to fSP$, $Pxyz \to x$ and the rule for $S$, $XXab$ reaches $a$ in 5 steps and $X(XX)abc$ reaches $ac(bc)$ in 7 steps.'
+  rationale: Definition of the second reading (one generator) with cited examples; step counts bound separately.
+- id: meaning-proper
+  kind: definition
+  passage: 'The third meaning is one proper combinator: a single constant $Q$ with one rule $Qx_1 \cdots x_n \to C$, where $C$ is built from the variables $x_1, \ldots, x_n$ by application alone. Craig''s theorem says that no single proper combinator is combinatorially complete. The theorem appeared in Curry and Feys''s treatise, which includes two sections by Craig [@curryfeys1958]. Bellot reports that André Chauvin found the proof given there to be incomplete, and gives a short proof whose first lemma is that a single proper combinator capable of defining the identity must be a projection, $Qx_1 \cdots x_n \to x_j$ [@bellot1985]. A projection never copies an argument, so it cannot define $S$. Broda and Damas study the general decision problem of whether a finite set of proper combinators is complete and settle it for the linear and affine $\lambda$-calculi [@brodadamas1997]. Single proper combinators remain hard objects in their own right. Waldmann showed that ground terms built from $S$ alone admit no loops and that normalization of such terms is decidable [@waldmann2000]; whether convertibility of $S$-terms is decidable has been open since Barendregt posed it [@rtaloop97], and Statman''s related question about proper combinators of order below three is also listed as open [@rtaloop96; @statman2000].'
+  rationale: Definition of the third reading (one proper combinator) and the cited obstruction; "two sections by Craig" is the bibliographic description in Bellot and Curry and Feys.
+- id: meaning-rule
+  kind: definition
+  passage: The fourth meaning is one rewrite rule of arbitrary shape. Dauchet constructed, for every Turing machine, a single left-linear rewrite rule whose rewriting simulates the machine on encoded configurations, and drew the consequence that termination of one-rule rewriting systems is undecidable [@dauchet1989; @dauchet1992]. Fixing a universal machine gives one fixed rule that simulates every machine, with the simulated program written on the input tape. The rule's left side is a nested pattern over several constructor symbols, which places it outside the scope of Craig's theorem.
+  rationale: Definition of the fourth reading (one rewrite rule) and the cited one-rule simulation.
+- id: success-criteria
+  kind: definition
+  passage: 'These meanings come with two different success criteria. Combinatory completeness is exact: for every combination $C$ of variables $x_1, \ldots, x_k$ there must be a closed term $X$ with $X x_1 \cdots x_k$ reducing to exactly $C$, on arbitrary arguments [@bellot1985]. Turing universality is relative to an encoding: inputs are written in a chosen format, and outputs are read off by a fixed decoder. Cook''s proof that the elementary cellular automaton Rule 110 is universal illustrates the second criterion for a single local update rule, with an initial configuration prepared from periodic backgrounds [@cook2004]. The next section shows that, for rewrite rules, the two criteria separate at exactly one rule.'
+  rationale: Definition of the two success criteria; "exactly one rule" is the separation stated by Theorem A against Dauchet.
+- id: heading-two-rules
+  kind: definition
+  passage: Two rules are necessary for exact completeness
+  rationale: Section heading stating Theorem A's minimum of two rules.
+- id: theorem-a-full
+  kind: interpretation
+  passage: '**Theorem A.** If a rule set $R$ is combinatorially complete, then $R$ contains a collapsing rule and a duplicating rule, and these are different rules. Consequently every combinatorially complete rule set has at least two rules, and no single rewrite rule, of any shape and over any number of constants, is combinatorially complete.'
+  rationale: 'Statement of Theorem A''s minimum: at least two rules, none single; proved in the text and in lean/OneRule.lean.'
+- id: theorem-a-proof
+  kind: interpretation
+  passage: '*Proof.* Completeness provides a closed $I$ with $Ix \twoheadrightarrow x$. The term $Ix$ is an application and $x$ is a variable, so the reduction has a last step whose result is the variable $x$. A step inside an application context produces an application, so the last step is at the root and has the form $l\sigma \to r\sigma = x$. An instance $r\sigma$ is a variable only when $r$ is a variable, so the rule used is collapsing. Completeness also provides a closed $S''$ with $S''xyz \twoheadrightarrow xz(yz)$. The variable $z$ occurs once on the left and twice on the right. If no rule in $R$ were duplicating, no step could increase the number of occurrences of $z$, by induction on the reduction. So some rule is duplicating. Finally, let $l \to y$ be collapsing. Since $y$ occurs in $l$, the instance $y\sigma$ is a subterm of $l\sigma$, so every variable occurs in $y\sigma$ at most as often as in $l\sigma$. A collapsing rule is therefore never duplicating, and the two rules found above are distinct. $\square$'
+  rationale: Proof of Theorem A; once and twice count occurrences of z in Sxyz and xz(yz).
+- id: bellot-extension
+  kind: interpretation
+  passage: 'The first step of the proof is Bellot''s first lemma, which he states for a single proper combinator [@bellot1985]; the argument never uses properness, and it already shows that the identity forces the right side to be a variable for any rule. The extension matters for one-point bases. Iota can be made self-contained by writing its rule with iota-terms in place of $S$ and $K$, as $\iota x \to x(\iota(\iota(\iota(\iota\iota))))(\iota(\iota(\iota\iota)))$. That rule is a single rule over a single constant, it is not proper because its right side contains $\iota$, and Craig''s theorem does not apply to it. Theorem A does: the rule is not collapsing, so under that rule alone no closed term $I$ satisfies $Ix \twoheadrightarrow x$. A one-point basis is one generator acting through at least two rules.'
+  rationale: Relates Theorem A to Bellot and applies it to a self-contained iota rule; follows from the proof.
+- id: two-rule-sharpness
+  kind: interpretation
+  passage: The bound of two rules is attained with one constant. Take the rules $QQxy \to x$ and $Q(QQ)xyz \to xz(yz)$. Then $QQ$ behaves as $K$ and $Q(QQ)$ as $S$, each in 1 step in the recorded run, and bracket abstraction over these two terms gives completeness. The minimum is therefore one constant and two rules for exact completeness, against one rule for universality through an encoding.
+  rationale: Statement of Theorem A's minimum and its attainment with one constant and two rules; checked in the recorded run.
+- id: formal-check
+  kind: definition
+  passage: '**Formal check.** The file `lean/OneRule.lean` proves Theorem A in Lean 4.15.0 using only the core library. The theorem `no_single_rule_complete` states that a single well-formed rule admitting a closed identity witness and a closed $S$ witness yields a contradiction; `complete_needs_two_rules` states the general form for any list of rules. Lean reports that the first depends only on the standard axioms `propext` and `Quot.sound`; the second also uses `Classical.choice` to name a duplicating rule.'
+  rationale: Describes the Lean file and its theorems; version and axiom names are facts of the build.
+- id: search-description
+  kind: interpretation
+  passage: '**Exhaustive search.** As an independent test of the definitions, the recorded run enumerates every rule over one constant $Q$ whose left side has at most 4 leaves and whose right side has at most 4 leaves, with variables numbered canonically, which gives 165,744 rules. For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide. Identity witnesses were found for 37 rules, $K$ witnesses for 7 rules and $S$ witnesses for 3 rules. Every rule with an identity witness was collapsing, every rule with an $S$ witness was duplicating, and the number of rules with both an identity witness and an $S$ witness was 0. One of the $S$ witnesses uses a rule with no constant on its left side, $(x(yz))w \to (yw)(zw)$, applied to $Q(QQ)$, which shows that the search covers nested patterns that no proper combinator can express. The search is bounded, so it tests the theorem on a finite class; the proof covers all rules.'
+  rationale: Describes the bounded search; numerals bound separately; the nested-pattern S witness is first_examples/s in results.json.
+- id: heading-one-rule
+  kind: definition
+  passage: What one rule costs
+  rationale: Section heading naming the one-rule construction analysed.
+- id: construction-notation
+  kind: definition
+  passage: We work with the construction as follows, using Dauchet's notation. A machine has $n_q$ states $q_1, \ldots, q_{n_q}$, $n_a$ tape letters $a_1, \ldots, a_{n_a}$ including left and right end markers, and $m$ instructions. A configuration is encoded by a left tape list, read outward from the head, a state, the scanned letter and a right tape list, both lists ending in two end markers. The single rule is
+  rationale: 'Notation for the construction: two end markers on each side and the single rule displayed next.'
+- id: construction-rule
+  kind: definition
+  passage: $$A\bigl(Q(T(x_h{:}x_t, z_s, z_c, y_h{:}y_t), q_1, \ldots, q_{n_q}), a_1, \ldots, a_{n_a}\bigr) \to V\bigl(I_1(t_1), \ldots, I_m(t_m)\bigr),$$
+  rationale: The displayed single rule; indices are notation.
+- id: construction-candidates
+  kind: definition
+  passage: where $u{:}v$ is a list cell. The candidate $t_i$ for instruction $(q, a, b, q', d)$ carries the configuration that the instruction would produce, and it repeats the check slots of the left side with $z_s$ placed in the slot of $q$ and $z_c$ in the slot of $a$. The candidate therefore matches the left side again exactly when the old state was $q$ and the old letter was $a$. At an inner end marker an instruction either moves outward, writing a working letter and allocating a new cell, or moves inward, writing the marker back; outward moves have their own candidate form, and inward moves are ordinary moves. A deterministic machine leaves at most one candidate that can continue; the others stay in the term as inert subtrees [@dauchet1992].
+  rationale: Describes candidates; at most one candidate continues because the machine is deterministic (Proposition B(a)).
+- id: prop-b-a
+  kind: interpretation
+  passage: (a) After $t$ rewrites the term has at most one redex, located at depth $2t$, whose configuration is the machine's configuration after $t$ transitions. A run in which $M$ halts after $h$ transitions reaches normal form after $h+1$ rewrites.
+  rationale: 'Proposition B(a): one redex, depth 2t, h+1 rewrites; proved in the text and checked in the recorded run.'
+- id: prop-b-b
+  kind: interpretation
+  passage: (b) The active redex has $C_t = 2(\ell_t + r_t) + n_q + n_a + 7$ nodes, and each rewrite changes the size by exactly $$N_{t+1} - N_t = (m-1)C_t + m + 1 + s_R(4 - 2r_t) + s_L(4 - 2\ell_t),$$ that is, by $2(m-1-s_L)\ell_t + 2(m-1-s_R)r_t + (m-1)(n_q + n_a + 7) + m + 1 + 4(s_R + s_L)$.
+  rationale: 'Proposition B(b): exact size increment and its coefficients; proved by node counting and checked on every rewrite.'
+- id: prop-b-d
+  kind: interpretation
+  passage: (d) With maximal sharing of identical subterms, each rewrite creates at most $1 + m + m(n_q + n_a + 5) + 3(s_R + s_L)$ new distinct nodes.
+  rationale: 'Proposition B(d): sharing bound from non-variable positions of the right side; checked in the recorded run.'
+- id: prop-b-proof
+  kind: interpretation
+  passage: '*Proof.* For (a), each rewrite places the new candidates two edges below the old redex, under $V$ and an instruction label. Exactly one candidate has check slots that match when an instruction applies, because the machine is deterministic, and its payload is the next configuration. Substituted values are tape lists and constants, which contain no $A$-node matching the left side. When no instruction applies, the redex still expands once and no candidate matches, which gives the final rewrite. For (b), count nodes: each list cell contributes a cell node and a letter, each list ends in a terminator, and $A$, $Q$, $T$, the state, the letter and the check slots account for the rest. An ordinary candidate moves one cell from one list to the other and writes one letter, so it has exactly $C_t$ nodes; a candidate that extends the tape at the right replaces the tail $y_t$, of $2r_t - 1$ nodes, by a fresh marker list of $3$ nodes, and symmetrically on the left. The rewrite removes the redex and adds $V$, $m$ labels and $m$ candidates. For (c), the left side has a fixed shape, so the redex is determined by the six values substituted into it. These values appear at fixed positions in the right side, which is the content of the lemma `contractum_determines_redex` in the Lean file: when every variable of the left side occurs on the right, equal contracta come from equal redexes. The location is the deepest $V$, since each rewrite nests its $V$ inside the candidate of the previous one. For (d), only the non-variable positions of the right side can create new nodes. $\square$'
+  rationale: Proof of Proposition B; two edges per step and six substituted values are read off the displayed rule.
+- id: reversible-positioning
+  kind: interpretation
+  passage: 'Clause (c) places this construction within known accounts of reversible computation. Bennett showed that any Turing machine can be made logically reversible by saving all intermediate results, printing the output, and then retracing the first stage backwards to dispose of the saved history [@bennett1973]. Nishida, Palacios and Vidal make term rewriting reversible by pairing each term with a trace that records, for every step, the rule used, the position and the bindings of the variables the rule erases; for a non-erasing rule no bindings are recorded [@nishida2018, sec. 3.1]. Abramsky maps functional programs compositionally into automata that are reversible by construction, with size linear in the program [@abramsky2005]. Under the hypothesis of clause (c), Dauchet''s rule needs no separate trace: it is non-erasing, so there are no bindings to record; it is the only rule, so the rule label is redundant; and the deepest $V$ marks the position of the last step inside the term itself. The construction thereby performs the first stage of Bennett''s scheme automatically, with the failed candidates and the chain of $V$-nodes as the saved history, and it has no counterpart of the third stage, because the only rule moves forward. Theorem A shows that a single rule cannot both return a bare argument, which the identity needs, and copy an argument, which $S$ needs. Dauchet''s rule copies and never returns a bare argument, and under the hypothesis it deletes nothing. Universality survives because the encoding lets the decoder ignore the retained history.'
+  rationale: Positions clause (c) against Bennett, Nishida et al. and Abramsky; one rule and the deepest V make rule and position recoverable.
+- id: program-location-full
+  kind: interpretation
+  passage: 'Dauchet''s compilation puts the selected machine''s transition table into the rule: the right side holds one candidate for each instruction, so a rule compiled for one machine grows with that machine''s table. With a fixed universal machine the rule is fixed, and the program of the simulated machine is part of the input tape. Counting rules measures the number of kinds of replacement; the size of a fixed universal rule measures the interpreter, not the programs it runs.'
+  rationale: One candidate per instruction is read off the right side; distinguishes machine-specific and fixed universal rules.
+- id: growth-scope
+  kind: interpretation
+  passage: 'Universality theorems, including Dauchet''s, quantify over unbounded resources: a term may grow without limit and a run may take any finite number of steps. Proposition B gives the growth for one concrete construction. When the machine has an instruction that does not extend the tape, the unshared term grows by at least $m + 1$ nodes per rewrite and by at most an amount linear in the tape length, with the coefficients of clause (b), one of which can vanish. With maximal sharing the growth per rewrite is bounded by a constant of the machine, but the chain of $V$-nodes still grows linearly with the number of rewrites, even for a machine that uses constant tape. These statements concern the explicit tree and the shared graph used here.'
+  rationale: Growth bounds follow from Proposition B(b) and (d); one coefficient vanishes when s_L or s_R equals m-1.
+- id: physical-scope
+  kind: interpretation
+  passage: 'Physical computers have finite memory and a finite rate of operation. Lloyd derives upper bounds on both for a computer of given mass and volume: the rate of elementary operations is limited by the system''s energy, and the number of bits it can register is limited by its entropy [@lloyd2000]. An implementation that stores this construction''s term explicitly exhausts any such bound after finitely many rewrites, and to continue it must reclaim the history. The history is redundant, since a deterministic run''s term after any number of steps is determined by the initial term, so it can be removed by uncomputation, as in Bennett''s third stage [@bennett1973]. Bennett later traded time for space, simulating a machine that uses time $T$ and space $S$ reversibly in time $O(T^{1+\varepsilon})$ and space $O(S \log T)$ [@bennett1989], and Lange, McKenzie and Tapp gave a reversible simulation in space $O(S)$ [@lange2000]. A history that grows linearly with time is therefore a property of this construction and its representation, and reversible computation in general does not require it. Landauer argued that logically irreversible operations, those without a single-valued inverse, require a minimal heat generation of the order of $kT$ for each irreversible function [@landauer1961], and Lloyd''s account states the precise form as at least $k_B \ln 2$ of entropy for each bit of information lost [@lloyd2000]. The bound applies to the bits an implementation actually discards. Freeing stored nodes by uncomputation discards none, and a node count measures the size of a representation, not a number of lost bits.'
+  rationale: Restricts storage and heat conclusions to the explicit representation, citing Lloyd, Bennett, Lange et al. and Landauer.
+- id: moral
+  kind: interpretation
+  passage: The broader moral is narrower than claims that reality computes with minimal machinery. Exact combinatory completeness needs two rules, and universality through an encoding needs only one, which in Dauchet's construction carries either one machine's table or a fixed interpreter. Neither statement measures the physical cost of a step, which depends on how terms are stored, how the redex is located and what is discarded. A physical system that implements this one-rule construction literally, keeping every rewrite's output, computes universally only to the extent that it supplies memory growing with the number of steps; a system that reclaims the history reversibly pays instead in additional time.
+  rationale: Restates Theorem A's minimum (two rules) and the one-rule construction's cost under its representation.
+- id: marker-list-size
+  kind: definition
+  passage: by a fresh marker list of $3$ nodes
+  rationale: 'The list #R:NIL has three nodes: one list cell, the marker and the terminator.'
 runs:
 - id: main
   required: true

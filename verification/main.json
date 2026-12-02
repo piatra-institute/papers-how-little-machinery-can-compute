@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "main",
-  "started": "2026-12-02T18:10:12.654211+00:00",
-  "finished": "2026-12-02T18:12:00.408708+00:00",
+  "started": "2026-12-02T18:36:57.880342+00:00",
+  "finished": "2026-12-02T18:39:04.442461+00:00",
   "command": [
     "uv",
     "run",
@@ -25,14 +25,14 @@
   "additional_inputs": [],
   "inputs": {
     "simulation/applicative.py": "b272fbc65a51e811d330a19ed5a7ce22215aa131bb1258e3b6c32b8d639e8fc2",
-    "simulation/dauchet.py": "d2c36338a733aa74917bd69839d42582e9743eb1bb7db6fbeaa14ba9c6e70fde",
+    "simulation/dauchet.py": "1fd9c2b3c0919bb973748198c35a40c21bc38be084f2ffa1084513864ad30b86",
     "simulation/one_rule.py": "7cc963f823aae6703e5223d86fffff37817666d10a6925db1df779385ac310b4",
     "simulation/pyproject.toml": "603f93b4b855c09ee09abd2b651e99fbd265620a46757977924ba0bde780600f",
-    "simulation/run_all.py": "be5f03969cb345b95c95f2e4f173bb8fb41a7f606fddeee5a3017092604e7739",
-    "simulation/test_simulation.py": "93e6a8c18786f034cb3616190505477c594db60c05452e2b3205823bccccc4c0",
+    "simulation/run_all.py": "f73afa25f774973052ea7544ffcf9cc7fab67224a5e9f7376a9f638a66964aac",
+    "simulation/test_simulation.py": "db393b08f5610004d0d00ca8fb15c2d1a09371cb836dca9254064445ee373b56",
     "simulation/uv.lock": "80c86f8bdb78fbec2e94976f51f35e8c76d484b8a36475f96f8d5786ace40e55"
   },
   "artifacts": {
-    "simulation/output/results.json": "9b622cf6e268b1e2e46a9293ea2fb1aed1dfeff33d808783116c83b082058a0a"
+    "simulation/output/results.json": "617b3c13103566014474b17a0a2b82a723230666b23d19545340c48152c65e27"
   }
 }
