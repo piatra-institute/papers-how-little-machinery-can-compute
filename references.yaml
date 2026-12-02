@@ -1,0 +1,205 @@
+# CSL references with stable IDs; cite using Pandoc [@id] syntax.
+# Identities checked against Crossref, OpenLibrary or the cited page; see sources.md.
+references:
+- id: schonfinkel1924
+  type: article-journal
+  author: [{family: Schönfinkel, given: M.}]
+  title: Über die Bausteine der mathematischen Logik
+  container-title: Mathematische Annalen
+  volume: '92'
+  issue: 3-4
+  page: 305-316
+  issued: {date-parts: [[1924]]}
+  DOI: 10.1007/BF01448013
+  language: de
+- id: vanheijenoort1967
+  type: chapter
+  author: [{family: Schönfinkel, given: Moses}]
+  title: On the building blocks of mathematical logic
+  container-title: 'From Frege to Gödel: A Source Book in Mathematical Logic, 1879–1931'
+  editor: [{family: van Heijenoort, given: Jean}]
+  publisher: Harvard University Press
+  publisher-place: Cambridge, MA
+  page: 355-366
+  issued: {date-parts: [[1967]]}
+  note: English translation, with an introduction by W. V. Quine
+- id: curry1930
+  type: article-journal
+  author: [{family: Curry, given: H. B.}]
+  title: Grundlagen der kombinatorischen Logik
+  container-title: American Journal of Mathematics
+  volume: '52'
+  issue: '3'
+  page: 509-536
+  issued: {date-parts: [[1930]]}
+  DOI: 10.2307/2370619
+  language: de
+- id: curryfeys1958
+  type: book
+  author: [{family: Curry, given: Haskell B.}, {family: Feys, given: Robert}]
+  title: Combinatory Logic, Volume I
+  note: With two sections by William Craig
+  publisher: North-Holland
+  publisher-place: Amsterdam
+  issued: {date-parts: [[1958]]}
+- id: bellot1985
+  type: article-journal
+  author: [{family: Bellot, given: P.}]
+  title: A new proof for Craig's theorem
+  container-title: Journal of Symbolic Logic
+  volume: '50'
+  issue: '2'
+  page: 395-396
+  issued: {date-parts: [[1985]]}
+  DOI: 10.2307/2274227
+- id: barendregt1984
+  type: book
+  author: [{family: Barendregt, given: H. P.}]
+  title: 'The Lambda Calculus: Its Syntax and Semantics'
+  edition: Revised
+  collection-title: Studies in Logic and the Foundations of Mathematics
+  volume: '103'
+  publisher: North-Holland
+  publisher-place: Amsterdam
+  issued: {date-parts: [[1984]]}
+  ISBN: '0444875085'
+- id: hindley2008
+  type: book
+  author: [{family: Hindley, given: J. Roger}, {family: Seldin, given: Jonathan P.}]
+  title: 'Lambda-Calculus and Combinators: An Introduction'
+  publisher: Cambridge University Press
+  publisher-place: Cambridge
+  issued: {date-parts: [[2008]]}
+  DOI: 10.1017/CBO9780511809835
+- id: brodadamas1997
+  type: article-journal
+  author: [{family: Broda, given: Sabine}, {family: Damas, given: Luís}]
+  title: On combinatory complete sets of proper combinators
+  container-title: Journal of Functional Programming
+  volume: '7'
+  issue: '6'
+  page: 593-612
+  issued: {date-parts: [[1997]]}
+  DOI: 10.1017/S0956796897002888
+- id: fokker1992
+  type: article-journal
+  author: [{family: Fokker, given: Jeroen}]
+  title: The systematic construction of a one-combinator basis for lambda-terms
+  container-title: Formal Aspects of Computing
+  volume: '4'
+  issue: Suppl 1
+  page: 776-780
+  issued: {date-parts: [[1992]]}
+  DOI: 10.1007/BF03180572
+- id: barker2001
+  type: webpage
+  author: [{family: Barker, given: Chris}]
+  title: 'Iota and Jot: the simplest languages?'
+  URL: http://ling.ucsd.edu/~barker/Iota/
+  issued: {date-parts: [[2002]]}
+  note: Archived by the Internet Archive on 15 December 2002
+- id: goldberg2001
+  type: report
+  author: [{family: Goldberg, given: Mayer}]
+  title: A general schema for constructing one-point bases in the lambda calculus
+  publisher: BRICS, Department of Computer Science, University of Aarhus
+  number: RS-01-35
+  collection-title: BRICS Report Series
+  issued: {date-parts: [[2001]]}
+  URL: https://www.brics.dk/RS/01/35/BRICS-RS-01-35.pdf
+- id: dauchet1989
+  type: paper-conference
+  author: [{family: Dauchet, given: Max}]
+  title: Simulation of Turing machines by a left-linear rewrite rule
+  container-title: Rewriting Techniques and Applications
+  collection-title: Lecture Notes in Computer Science
+  volume: '355'
+  page: 109-120
+  publisher: Springer
+  issued: {date-parts: [[1989]]}
+  DOI: 10.1007/3-540-51081-8_103
+- id: dauchet1992
+  type: article-journal
+  author: [{family: Dauchet, given: Max}]
+  title: Simulation of Turing machines by a regular rewrite rule
+  container-title: Theoretical Computer Science
+  volume: '103'
+  issue: '2'
+  page: 409-420
+  issued: {date-parts: [[1992]]}
+  DOI: 10.1016/0304-3975(92)90022-8
+- id: waldmann2000
+  type: article-journal
+  author: [{family: Waldmann, given: Johannes}]
+  title: The combinator S
+  container-title: Information and Computation
+  volume: '159'
+  issue: 1-2
+  page: 2-21
+  issued: {date-parts: [[2000]]}
+  DOI: 10.1006/inco.2000.2874
+- id: statman2000
+  type: paper-conference
+  author: [{family: Statman, given: Rick}]
+  title: On the word problem for combinators
+  container-title: Rewriting Techniques and Applications
+  collection-title: Lecture Notes in Computer Science
+  volume: '1833'
+  page: 203-213
+  publisher: Springer
+  issued: {date-parts: [[2000]]}
+  DOI: 10.1007/10721975_14
+- id: rtaloop96
+  type: webpage
+  author: [{family: Statman, given: Rick}]
+  title: 'Problem #96: word problem for proper combinators of order smaller than 3'
+  container-title: The RTA List of Open Problems
+  URL: https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html
+  issued: {date-parts: [[2000]]}
+- id: rtaloop97
+  type: webpage
+  author: [{family: Barendregt, given: Henk}]
+  title: 'Problem #97: word problem for the S-combinator'
+  container-title: The RTA List of Open Problems
+  URL: https://www.cs.tau.ac.il/~nachum/rtaloop/problems/97.html
+  issued: {date-parts: [[1975]]}
+- id: cook2004
+  type: article-journal
+  author: [{family: Cook, given: Matthew}]
+  title: Universality in elementary cellular automata
+  container-title: Complex Systems
+  volume: '15'
+  issue: '1'
+  page: 1-40
+  issued: {date-parts: [[2004]]}
+  URL: https://www.complex-systems.com/abstracts/v15_i01_a01/
+- id: landauer1961
+  type: article-journal
+  author: [{family: Landauer, given: R.}]
+  title: Irreversibility and heat generation in the computing process
+  container-title: IBM Journal of Research and Development
+  volume: '5'
+  issue: '3'
+  page: 183-191
+  issued: {date-parts: [[1961]]}
+  DOI: 10.1147/rd.53.0183
+- id: bennett1973
+  type: article-journal
+  author: [{family: Bennett, given: C. H.}]
+  title: Logical reversibility of computation
+  container-title: IBM Journal of Research and Development
+  volume: '17'
+  issue: '6'
+  page: 525-532
+  issued: {date-parts: [[1973]]}
+  DOI: 10.1147/rd.176.0525
+- id: lloyd2000
+  type: article-journal
+  author: [{family: Lloyd, given: Seth}]
+  title: Ultimate physical limits to computation
+  container-title: Nature
+  volume: '406'
+  issue: '6799'
+  page: 1047-1054
+  issued: {date-parts: [[2000]]}
+  DOI: 10.1038/35023282

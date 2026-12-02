@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "main",
+  "started": "2026-12-02T18:02:13.752783+00:00",
+  "finished": "2026-12-02T18:03:26.671561+00:00",
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "run_all.py"
+  ],
+  "cwd": "simulation",
+  "runtime": {
+    "scope": "recorder",
+    "python": "3.14.3 (main, Mar 25 2026, 03:28:18) [Clang 22.1.1 ]",
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O"
+  },
+  "execution_result": null,
+  "execution": {
+    "status": "PASS",
+    "exit_code": 0,
+    "detail": "command completed"
+  },
+  "input_scope": "execution-v1",
+  "additional_inputs": [],
+  "inputs": {
+    "simulation/applicative.py": "b272fbc65a51e811d330a19ed5a7ce22215aa131bb1258e3b6c32b8d639e8fc2",
+    "simulation/dauchet.py": "d2c36338a733aa74917bd69839d42582e9743eb1bb7db6fbeaa14ba9c6e70fde",
+    "simulation/one_rule.py": "fb28b54013f53bace3b124c719f12b63da6f8a7c3b40d3faab7c7d92d37ca62a",
+    "simulation/pyproject.toml": "603f93b4b855c09ee09abd2b651e99fbd265620a46757977924ba0bde780600f",
+    "simulation/run_all.py": "51adfd688d6a672ed58cf2edc1a60f1b508f1125cc2016ebf882cef9fb791dde",
+    "simulation/test_simulation.py": "93e6a8c18786f034cb3616190505477c594db60c05452e2b3205823bccccc4c0",
+    "simulation/uv.lock": "80c86f8bdb78fbec2e94976f51f35e8c76d484b8a36475f96f8d5786ace40e55"
+  },
+  "artifacts": {
+    "simulation/output/results.json": "c70eb28c981cebdc7ab89953f0ec87546e096ca216b53c7c9e9dedc4a8fb4ba2"
+  }
+}

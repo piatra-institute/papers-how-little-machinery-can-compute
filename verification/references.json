@@ -1,0 +1,1026 @@
+{
+  "schema": 1,
+  "references_sha256": "8fbd54629fa387d25018605a5c442ca63143b3f0f4e4f9bb9e23bb936161173d",
+  "bibliography_inputs": {
+    "references.yaml": "8fbd54629fa387d25018605a5c442ca63143b3f0f4e4f9bb9e23bb936161173d"
+  },
+  "entries": [
+    {
+      "id": "schonfinkel1924",
+      "doi": "10.1007/BF01448013",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Über die Bausteine der mathematischen Logik",
+          "registry": [
+            "Über die Bausteine der mathematischen Logik"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "schonfinkel",
+          "registry": "schonfinkel",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1924
+          ],
+          "registry": [
+            1924,
+            1924,
+            1924
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Mathematische Annalen",
+          "registry": [
+            "Mathematische Annalen"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "92",
+          "registry": "92",
+          "match": true
+        },
+        "issue": {
+          "reference": "3-4",
+          "registry": "3-4",
+          "match": true
+        },
+        "page": {
+          "reference": "305-316",
+          "registry": "305-316",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:40.009648+00:00",
+      "record_sha256": "c95f640c1dea06f2080f54fa4a9de72d05944f7abdb15c1738595575435ef5dc",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "vanheijenoort1967",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:40.493084+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1002/malq.202300015",
+          "title": [
+            "A weak theory of building blocks"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1002/malq.v13:6",
+          "title": null,
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1002/malq.v13:15",
+          "title": null,
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "curry1930",
+      "doi": "10.2307/2370619",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "Grundlagen der kombinatorischen Logik",
+          "registry": [
+            "Grundlagen der Kombinatorischen Logik"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "curry",
+          "registry": "curry",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1930
+          ],
+          "registry": [
+            1930,
+            1930,
+            1930
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "American Journal of Mathematics",
+          "registry": [
+            "American Journal of Mathematics"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "52",
+          "registry": "52",
+          "match": true
+        },
+        "issue": {
+          "reference": "3",
+          "registry": "3",
+          "match": true
+        },
+        "page": {
+          "reference": "509-536",
+          "registry": "509",
+          "match": false
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:41.087191+00:00",
+      "record_sha256": "29c0340bc19923fb16e5e0519776d097d84d147eabf5fe92ce8eb9f71a9677a8",
+      "suggestions": [],
+      "message": "different fields: page"
+    },
+    {
+      "id": "curryfeys1958",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:41.917435+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1016/s0049-237x(08)72034-2",
+          "title": [
+            "Chapter 8 Introduction to Illative Combinatory Logic"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1016/s0049-237x(08)x7103-4",
+          "title": [
+            "Combinatory Logic"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1016/s0049-237x(08)72039-1",
+          "title": [
+            "Bibliography"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "bellot1985",
+      "doi": "10.2307/2274227",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "A new proof for Craig's theorem",
+          "registry": [
+            "A new proof for Craig's theorem"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "bellot",
+          "registry": "bellot",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1985
+          ],
+          "registry": [
+            1985,
+            1985,
+            1985,
+            2014
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Symbolic Logic",
+          "registry": [
+            "Journal of Symbolic Logic"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "50",
+          "registry": "50",
+          "match": true
+        },
+        "issue": {
+          "reference": "2",
+          "registry": "2",
+          "match": true
+        },
+        "page": {
+          "reference": "395-396",
+          "registry": "395-396",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:42.528971+00:00",
+      "record_sha256": "bcdc7a4530a681f5c080e5d41f0d7a870fe979dffd47c275830e1ca8d16be621",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "barendregt1984",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:43.175744+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1016/b978-0-444-87508-2.50031-9",
+          "title": [
+            "Typed Lambda Calculus"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1016/b978-0-444-87508-2.50014-9",
+          "title": [
+            "Classical Lambda Calculus"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1016/b978-0-444-87508-2.50016-2",
+          "title": [
+            "Classical Lambda Calculus (Continued)"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "hindley2008",
+      "doi": "10.1017/CBO9780511809835",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Lambda-Calculus and Combinators: An Introduction",
+          "registry": [
+            "Lambda-Calculus and Combinators, an Introduction"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "hindley",
+          "registry": "hindley",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2008
+          ],
+          "registry": [
+            2008,
+            2008,
+            2008,
+            2009
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": null,
+          "registry": [],
+          "match": true
+        },
+        "volume": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:43.811235+00:00",
+      "record_sha256": "954c2c367ee0aabc7dfbb86cb257811dc611d589fe49f29ad09194a5ca3d3128",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "brodadamas1997",
+      "doi": "10.1017/S0956796897002888",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "On combinatory complete sets of proper combinators",
+          "registry": [
+            "On combinatory complete sets \n\nof proper combinators"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "broda",
+          "registry": "broda",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1997
+          ],
+          "registry": [
+            1997,
+            1997,
+            1997,
+            1997
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Journal of Functional Programming",
+          "registry": [
+            "Journal of Functional Programming"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "7",
+          "registry": "7",
+          "match": true
+        },
+        "issue": {
+          "reference": "6",
+          "registry": "6",
+          "match": true
+        },
+        "page": {
+          "reference": "593-612",
+          "registry": "593-612",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:44.372052+00:00",
+      "record_sha256": "adb78853787d5b4ae170d5c410c5b588f77745f25bb58a4dededc749b5681a44",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "fokker1992",
+      "doi": "10.1007/BF03180572",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "The systematic construction of a one-combinator basis for lambda-terms",
+          "registry": [
+            "The systematic construction of a one-combinator basis for Lambda-Terms"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "fokker",
+          "registry": "fokker",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1992
+          ],
+          "registry": [
+            1992,
+            1992,
+            1992
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Formal Aspects of Computing",
+          "registry": [
+            "Formal Aspects of Computing"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "4",
+          "registry": "4",
+          "match": true
+        },
+        "issue": {
+          "reference": "Suppl 1",
+          "registry": "Suppl 1",
+          "match": true
+        },
+        "page": {
+          "reference": "776-780",
+          "registry": "776-780",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:44.960212+00:00",
+      "record_sha256": "903b6893818ad402b689b9840dc0a16215afd417aaaeade7fde0fb2d3b4c36ca",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "barker2001",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:45.512364+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.2210/pdb1ktw/pdb",
+          "title": [
+            "IOTA-CARRAGEENASE COMPLEXED TO IOTA-CARRAGEENAN FRAGMENTS"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1103/physrevfocus.10.19",
+          "title": [
+            "The Simplest Pump"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1142/9789812777997_0006",
+          "title": [
+            "Microlensing II: Beyond the simplest light curve"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "goldberg2001",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:47.341510+00:00",
+      "record_sha256": null,
+      "suggestions": [],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "dauchet1989",
+      "doi": "10.1007/3-540-51081-8_103",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "Simulation of Turing machines by a left-linear rewrite rule",
+          "registry": [
+            "Simulation of Turing machines by a left-linear rewrite rule"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "dauchet",
+          "registry": "dauchet",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1989
+          ],
+          "registry": [
+            1989,
+            1989,
+            1989,
+            2005
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Rewriting Techniques and Applications",
+          "registry": [
+            "Lecture Notes in Computer Science",
+            "Rewriting Techniques and Applications"
+          ],
+          "match": false
+        },
+        "volume": {
+          "reference": "355",
+          "registry": null,
+          "match": false
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "109-120",
+          "registry": "109-120",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:47.890172+00:00",
+      "record_sha256": "46664f3a473d99f92cb5dcb88798258dc5ac3c1ff17ba49e090adf54d40002e5",
+      "suggestions": [],
+      "message": "different fields: container-title, volume"
+    },
+    {
+      "id": "dauchet1992",
+      "doi": "10.1016/0304-3975(92)90022-8",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Simulation of Turing machines by a regular rewrite rule",
+          "registry": [
+            "Simulation of Turing machines by a regular rewrite rule"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "dauchet",
+          "registry": "dauchet",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1992
+          ],
+          "registry": [
+            1992,
+            1992,
+            1992
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Theoretical Computer Science",
+          "registry": [
+            "Theoretical Computer Science"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "103",
+          "registry": "103",
+          "match": true
+        },
+        "issue": {
+          "reference": "2",
+          "registry": "2",
+          "match": true
+        },
+        "page": {
+          "reference": "409-420",
+          "registry": "409-420",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:48.421967+00:00",
+      "record_sha256": "136a46d794138f09186851047def616db8336c2d856cb25404492530522c628c",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "waldmann2000",
+      "doi": "10.1006/inco.2000.2874",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "The combinator S",
+          "registry": [
+            "The Combinator S"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "waldmann",
+          "registry": "waldmann",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2000
+          ],
+          "registry": [
+            2000,
+            2000,
+            2000
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Information and Computation",
+          "registry": [
+            "Information and Computation"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "159",
+          "registry": "159",
+          "match": true
+        },
+        "issue": {
+          "reference": "1-2",
+          "registry": "1-2",
+          "match": true
+        },
+        "page": {
+          "reference": "2-21",
+          "registry": "2-21",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:48.987011+00:00",
+      "record_sha256": "e30becb6b6bbca2b8998035d2b6c4e7bb041b1b595c03cfdd4829936f445d82d",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "statman2000",
+      "doi": "10.1007/10721975_14",
+      "outcome": "advisory",
+      "compared_fields": {
+        "title": {
+          "reference": "On the word problem for combinators",
+          "registry": [
+            "On the Word Problem for Combinators"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "statman",
+          "registry": "statman",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2000
+          ],
+          "registry": [
+            2000,
+            2000,
+            2000
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Rewriting Techniques and Applications",
+          "registry": [
+            "Lecture Notes in Computer Science",
+            "Rewriting Techniques and Applications"
+          ],
+          "match": false
+        },
+        "volume": {
+          "reference": "1833",
+          "registry": null,
+          "match": false
+        },
+        "issue": {
+          "reference": null,
+          "registry": null,
+          "match": true
+        },
+        "page": {
+          "reference": "203-213",
+          "registry": "203-213",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:49.535353+00:00",
+      "record_sha256": "951ebdfebad28cf53969ebc5e1f6a5b7de5a3a551da9a5cf874aa5e16bbed1fe",
+      "suggestions": [],
+      "message": "different fields: container-title, volume"
+    },
+    {
+      "id": "rtaloop96",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:50.357795+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1007/10721975_14",
+          "title": [
+            "On the Word Problem for Combinators"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.64628/aa.j6g97jad7",
+          "title": [
+            "Here’s why misinformation is a smaller problem than you think"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1017/cbo9780511663659.003",
+          "title": [
+            "Introducing the Problem"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "rtaloop97",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:50.898159+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.1016/s0747-7171(89)80044-6",
+          "title": [
+            "The word problem for Smullyan's lark combinator is decidable"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1017/9781316588246.004",
+          "title": [
+            "Introduction to the word problem"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.2140/pjm.1975.61.351",
+          "title": [
+            "The word problem and power problem in 1-relator groups are primitive recursive"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "cook2004",
+      "doi": null,
+      "outcome": "unverified",
+      "compared_fields": {},
+      "registry": null,
+      "fetched_at": "2026-12-02T18:16:51.481494+00:00",
+      "record_sha256": null,
+      "suggestions": [
+        {
+          "DOI": "10.25088/complexsystems.15.1.1",
+          "title": [
+            "Universality in Elementary Cellular Automata"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1007/springerreference_60231",
+          "title": [
+            "Cellular Automata, Universality of"
+          ],
+          "registry": "Crossref"
+        },
+        {
+          "DOI": "10.1007/978-3-540-30479-1_10",
+          "title": [
+            "Universality of Hexagonal Asynchronous Totalistic Cellular Automata"
+          ],
+          "registry": "Crossref"
+        }
+      ],
+      "message": "no DOI; identity reviewed by the referee",
+      "unverified_reason": "no_doi"
+    },
+    {
+      "id": "landauer1961",
+      "doi": "10.1147/rd.53.0183",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Irreversibility and heat generation in the computing process",
+          "registry": [
+            "Irreversibility and Heat Generation in the Computing Process"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "landauer",
+          "registry": "landauer",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1961
+          ],
+          "registry": [
+            1961,
+            1961,
+            1961
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "IBM Journal of Research and Development",
+          "registry": [
+            "IBM Journal of Research and Development"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "5",
+          "registry": "5",
+          "match": true
+        },
+        "issue": {
+          "reference": "3",
+          "registry": "3",
+          "match": true
+        },
+        "page": {
+          "reference": "183-191",
+          "registry": "183-191",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:52.021544+00:00",
+      "record_sha256": "89209a4cd0f354ebdfc6a4bfee06bc588d0780e77d4dc7e4863f00cb0419a88f",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "bennett1973",
+      "doi": "10.1147/rd.176.0525",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Logical reversibility of computation",
+          "registry": [
+            "Logical Reversibility of Computation"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "bennett",
+          "registry": "bennett",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            1973
+          ],
+          "registry": [
+            1973,
+            1973,
+            1973
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "IBM Journal of Research and Development",
+          "registry": [
+            "IBM Journal of Research and Development"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "17",
+          "registry": "17",
+          "match": true
+        },
+        "issue": {
+          "reference": "6",
+          "registry": "6",
+          "match": true
+        },
+        "page": {
+          "reference": "525-532",
+          "registry": "525-532",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:52.673612+00:00",
+      "record_sha256": "d3cc520353aa5fbba1825c3d648ff2eaa56d9486f24edd6efef3401aa81e7d21",
+      "suggestions": [],
+      "message": "identity matches"
+    },
+    {
+      "id": "lloyd2000",
+      "doi": "10.1038/35023282",
+      "outcome": "verified",
+      "compared_fields": {
+        "title": {
+          "reference": "Ultimate physical limits to computation",
+          "registry": [
+            "Ultimate physical limits to computation"
+          ],
+          "registry_subtitle": [],
+          "similarity": 1.0,
+          "match": true
+        },
+        "author": {
+          "reference": "lloyd",
+          "registry": "lloyd",
+          "match": true
+        },
+        "year": {
+          "reference": [
+            2000
+          ],
+          "registry": [
+            2000,
+            2000,
+            2000
+          ],
+          "match": true
+        },
+        "container-title": {
+          "reference": "Nature",
+          "registry": [
+            "Nature"
+          ],
+          "match": true
+        },
+        "volume": {
+          "reference": "406",
+          "registry": "406",
+          "match": true
+        },
+        "issue": {
+          "reference": "6799",
+          "registry": "6799",
+          "match": true
+        },
+        "page": {
+          "reference": "1047-1054",
+          "registry": "1047-1054",
+          "match": true
+        }
+      },
+      "registry": "Crossref",
+      "fetched_at": "2026-12-02T18:16:53.359176+00:00",
+      "record_sha256": "6320902d7715417ad0cfd18d298cdd2efca80cbb35e05b896a0d620d3e3ca560",
+      "suggestions": [],
+      "message": "identity matches"
+    }
+  ]
+}

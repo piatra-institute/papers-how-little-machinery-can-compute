@@ -1,0 +1,764 @@
+schema: 1
+coverage: pending
+reviewed_manuscript_sha256: null
+claims:
+- id: abstract-rule-count
+  kind: computation
+  passage: An exhaustive bounded search over 165,744 single rules found identity witnesses only for collapsing rules, $S$ witnesses only for duplicating rules, and no rule with both.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/rules
+    reported: 165,744
+    scale: 1
+    decimals: 0
+    units: rules enumerated
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: abstract-run-count
+  kind: computation
+  passage: These statements held on every rewrite of 23,592 runs of 2,248 small machines.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/runs
+    reported: 23,592
+    scale: 1
+    decimals: 0
+    units: runs
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: abstract-machine-count
+  kind: computation
+  passage: These statements held on every rewrite of 23,592 runs of 2,248 small machines.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/machines
+    reported: 2,248
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: iota-k-steps
+  kind: computation
+  passage: In our recorded run, with the rules $\iota x \to xSK$, $Kxy \to x$ and $Sxyz \to xz(yz)$, normal-order reduction takes $\iota(\iota(\iota\iota))ab$ to $a$ in 10 steps and $\iota(\iota(\iota(\iota\iota)))abc$ to $ac(bc)$ in 12 steps.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /iota/k/steps
+    reported: '10'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: leftmost-outermost reduction with the iota, K and S rules
+- id: iota-s-steps
+  kind: computation
+  passage: In our recorded run, with the rules $\iota x \to xSK$, $Kxy \to x$ and $Sxyz \to xz(yz)$, normal-order reduction takes $\iota(\iota(\iota\iota))ab$ to $a$ in 10 steps and $\iota(\iota(\iota(\iota\iota)))abc$ to $ac(bc)$ in 12 steps.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /iota/s/steps
+    reported: '12'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: leftmost-outermost reduction with the iota, K and S rules
+- id: fokker-k-steps
+  kind: computation
+  passage: With $Xf \to fSP$, $Pxyz \to x$ and the rule for $S$, $XXab$ reaches $a$ in 5 steps and $X(XX)abc$ reaches $ac(bc)$ in 7 steps.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /fokker/k/steps
+    reported: '5'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: leftmost-outermost reduction with the X, P and S rules
+- id: fokker-s-steps
+  kind: computation
+  passage: With $Xf \to fSP$, $Pxyz \to x$ and the rule for $S$, $XXab$ reaches $a$ in 5 steps and $X(XX)abc$ reaches $ac(bc)$ in 7 steps.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /fokker/s/steps
+    reported: '7'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: leftmost-outermost reduction with the X, P and S rules
+- id: two-rule-k-step
+  kind: computation
+  passage: Then $QQ$ behaves as $K$ and $Q(QQ)$ as $S$, each in 1 step in the recorded run, and bracket abstraction over these two terms gives completeness.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /two_rule_control/k_steps
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: one constant Q with the two rules QQxy -> x and Q(QQ)xyz -> xz(yz)
+- id: two-rule-s-step
+  kind: computation
+  passage: Then $QQ$ behaves as $K$ and $Q(QQ)$ as $S$, each in 1 step in the recorded run, and bracket abstraction over these two terms gives completeness.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /two_rule_control/s_steps
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: one constant Q with the two rules QQxy -> x and Q(QQ)xyz -> xz(yz)
+- id: search-lhs-bound
+  kind: computation
+  passage: As an independent test of the definitions, the recorded run enumerates every rule over one constant $Q$ whose left side has at most 4 leaves and whose right side has at most 4 leaves, with variables numbered canonically, which gives 165,744 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_lhs_leaves
+    reported: '4'
+    scale: 1
+    decimals: 0
+    units: leaves
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-rhs-bound
+  kind: computation
+  passage: As an independent test of the definitions, the recorded run enumerates every rule over one constant $Q$ whose left side has at most 4 leaves and whose right side has at most 4 leaves, with variables numbered canonically, which gives 165,744 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_rhs_leaves
+    reported: '4'
+    scale: 1
+    decimals: 0
+    units: leaves
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-rule-count
+  kind: computation
+  passage: As an independent test of the definitions, the recorded run enumerates every rule over one constant $Q$ whose left side has at most 4 leaves and whose right side has at most 4 leaves, with variables numbered canonically, which gives 165,744 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/rules
+    reported: 165,744
+    scale: 1
+    decimals: 0
+    units: rules enumerated
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-candidates
+  kind: computation
+  passage: For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/candidates
+    reported: '9'
+    scale: 1
+    decimals: 0
+    units: closed candidate terms
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-candidate-leaves
+  kind: computation
+  passage: For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_candidate_leaves
+    reported: '4'
+    scale: 1
+    decimals: 0
+    units: leaves
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-states
+  kind: computation
+  passage: For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_states
+    reported: '150'
+    scale: 1
+    decimals: 0
+    units: distinct terms per search
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-depth
+  kind: computation
+  passage: For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_depth
+    reported: '8'
+    scale: 1
+    decimals: 0
+    units: rewrite steps
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-width
+  kind: computation
+  passage: For each rule it searches, from each of the 9 closed $Q$-terms with at most 4 leaves, for an identity witness, a $K$ witness and an $S$ witness, exploring at most 150 distinct terms per search, at most 8 steps deep and at most 24 leaves wide.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/bounds/max_leaves
+    reported: '24'
+    scale: 1
+    decimals: 0
+    units: leaves
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-identity
+  kind: computation
+  passage: Identity witnesses were found for 37 rules, $K$ witnesses for 7 rules and $S$ witnesses for 3 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/with_identity
+    reported: '37'
+    scale: 1
+    decimals: 0
+    units: rules
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-k
+  kind: computation
+  passage: Identity witnesses were found for 37 rules, $K$ witnesses for 7 rules and $S$ witnesses for 3 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/with_k
+    reported: '7'
+    scale: 1
+    decimals: 0
+    units: rules
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-s
+  kind: computation
+  passage: Identity witnesses were found for 37 rules, $K$ witnesses for 7 rules and $S$ witnesses for 3 rules.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/with_s
+    reported: '3'
+    scale: 1
+    decimals: 0
+    units: rules
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search
+- id: search-both
+  kind: computation
+  passage: Every rule with an identity witness was collapsing, every rule with an $S$ witness was duplicating, and the number of rules with both an identity witness and an $S$ witness was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /one_rule/counts/with_identity_and_s
+    reported: '0'
+    scale: 1
+    decimals: 0
+    units: rules
+    conditions: single rules over one constant Q, left and right sides of at most 4 leaves, bounded breadth-first search; identity_noncollapsing and s_nonduplicating are also 0 in the results
+- id: class1-states
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/states
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: states
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class1-letters
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/working_letters
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: working letters
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class1-machines
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/machines
+    reported: '224'
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class2-states
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/states
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: states
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class2-letters
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/working_letters
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: working letters
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class2-machines
+  kind: computation
+  passage: It enumerates every deterministic machine with 1 state and 2 working letters, 224 machines, and every machine with 2 states and 1 working letter, 2,024 machines, together with every instruction choice on the end markers.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/machines
+    reported: 2,024
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: initial-cells
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /max_initial_working_cells
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: working cells
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class1-configs
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/0/initial_configurations
+    reported: '24'
+    scale: 1
+    decimals: 0
+    units: starting configurations
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: class2-configs
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_classes/1/initial_configurations
+    reported: '9'
+    scale: 1
+    decimals: 0
+    units: starting configurations
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: max-rewrites
+  kind: computation
+  passage: Each machine starts from every tape with at most 2 working cells and the head on any cell between the inner markers, giving 24 and 9 starting configurations respectively, and runs for at most 10 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /max_rewrites_per_run
+    reported: '10'
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: total-machines
+  kind: computation
+  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/machines
+    reported: 2,248
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: total-runs
+  kind: computation
+  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/runs
+    reported: 23,592
+    scale: 1
+    decimals: 0
+    units: runs
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: total-rewrites
+  kind: computation
+  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/rewrites_checked
+    reported: 143,424
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: total-violations
+  kind: computation
+  passage: Over 2,248 machines and 23,592 runs, 143,424 rewrites were checked against the redex count, the depth, a direct simulation of the machine, the size formula, the halting count and the sharing bound, and the number of violations was 0.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/violations
+    reported: '0'
+    scale: 1
+    decimals: 0
+    units: violations
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: vp-machines
+  kind: computation
+  passage: Of the machines, 2,228 have a right side containing all six variables, and for these the reconstruction of clause (c) recovered the previous term exactly in all 142,656 rewrites where it applied.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/variable_preserving_machines
+    reported: 2,228
+    scale: 1
+    decimals: 0
+    units: machines
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run
+- id: injective-steps
+  kind: computation
+  passage: Of the machines, 2,228 have a right side containing all six variables, and for these the reconstruction of clause (c) recovered the previous term exactly in all 142,656 rewrites where it applied.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_totals/injective_steps
+    reported: 142,656
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: all deterministic machines in the two enumerated classes, at most 10 rewrites per run; inverse_checked equals injective_steps
+- id: ex-states
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/states
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: states
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-letters
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/letters
+    reported: '4'
+    scale: 1
+    decimals: 0
+    units: letters
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-instructions
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/instructions
+    reported: '3'
+    scale: 1
+    decimals: 0
+    units: instructions
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-size0
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/sizes/0
+    reported: '23'
+    scale: 1
+    decimals: 0
+    units: nodes
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-size1
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/sizes/1
+    reported: '71'
+    scale: 1
+    decimals: 0
+    units: nodes
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-size2
+  kind: computation
+  passage: For Dauchet's own example, with 2 states, 4 letters and 3 instructions, one of which extends the right end of the tape, the unfolded term grows from 23 nodes to 71 nodes after the first rewrite and 121 nodes after the second.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/sizes/2
+    reported: '121'
+    scale: 1
+    decimals: 0
+    units: nodes
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: ex-shared
+  kind: computation
+  passage: With sharing, each rewrite adds 12 distinct nodes after the first, against the bound of 40 from clause (d).
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/shared_increments/1
+    reported: '12'
+    scale: 1
+    decimals: 0
+    units: distinct nodes per rewrite
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R); increments 2 to 10 are all 12, the first is 11
+- id: ex-bound
+  kind: computation
+  passage: With sharing, each rewrite adds 12 distinct nodes after the first, against the bound of 40 from clause (d).
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/skeleton_bound
+    reported: '40'
+    scale: 1
+    decimals: 0
+    units: nodes
+    conditions: Dauchet's example machine, initial configuration (#L#L, q, a, b#R#R)
+- id: halt-transitions
+  kind: computation
+  passage: The finite example in which the machine halts after 1 transition reaches normal form after 2 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/halting_example/transitions
+    reported: '1'
+    scale: 1
+    decimals: 0
+    units: machine transitions
+    conditions: Dauchet's example machine from (#L#L, q, a, a#R#R)
+- id: halt-rewrites
+  kind: computation
+  passage: The finite example in which the machine halts after 1 transition reaches normal form after 2 rewrites.
+  evidence:
+    file: simulation/output/results.json
+    run_id: main
+    pointer: /dauchet_example/halting_example/rewrites
+    reported: '2'
+    scale: 1
+    decimals: 0
+    units: rewrites
+    conditions: Dauchet's example machine from (#L#L, q, a, a#R#R)
+- id: closed-form
+  kind: interpretation
+  passage: From the second rewrite on, the sizes in the run fit $N_t = 2t^2 + 42t + 29$, a quadratic curve because the machine writes a new cell at every step.
+  rationale: results.json field dauchet_example/seed_closed_form_holds_from_t2 is true for t = 2..10; the formula follows from Proposition B(b) with one cell added per step.
+- id: def-completeness
+  kind: definition
+  passage: A rule set $R$ is combinatorially complete if for every $k$ and every combination $C$ of variables $x_1, \ldots, x_k$ there is a closed term $X$, containing no variables, with $X x_1 \cdots x_k \twoheadrightarrow C$.
+  rationale: Bellot's Definition 2 for sets of combinators, extended to arbitrary rule sets; formalized through the identity and S instances in lean/OneRule.lean.
+- id: def-collapsing
+  kind: definition
+  passage: A rule is collapsing if its right side is a single variable. A rule is duplicating if some instance of it increases the number of occurrences of some variable.
+  rationale: Collapsing and NonDuplicating in lean/OneRule.lean; standard rewriting terminology.
+- id: theorem-a
+  kind: interpretation
+  passage: If a rule set $R$ is combinatorially complete, then $R$ contains a collapsing rule and a duplicating rule, and these are different rules.
+  rationale: Proved in the text; formal proofs complete_needs_two_rules and no_single_rule_complete in lean/OneRule.lean compile under Lean 4.15.0 with only standard axioms.
+- id: prop-b
+  kind: interpretation
+  passage: 'If the right side contains all six variables, which holds whenever $M$ has an instruction that does not read an end marker, then each rewrite is injective on reachable terms: the previous term is the current one with the deepest $V$-subtree replaced by the left side instantiated with the values read from that subtree.'
+  rationale: Proved in the text from contractum_determines_redex (Lean) and the nesting of V nodes; checked on every applicable rewrite of the recorded run.
+- id: bennett-analogy
+  kind: interpretation
+  passage: 'Dauchet''s rule performs the first stage automatically: the failed candidates and the chain of $V$-nodes are the saved history, and the rule never erases them.'
+  rationale: Interpretive comparison between Proposition B(c) and the first stage of Bennett's construction as described in his abstract.
+- id: physical-moral
+  kind: interpretation
+  passage: A physical system that implements a one-rule rewriting system computes universally only to the extent that it supplies the unbounded, history-keeping memory the rule assumes.
+  rationale: Follows from Proposition B and the finite memory bounds discussed by Lloyd; makes no claim about any specific physical system.
+- id: rule110-name
+  kind: definition
+  passage: Cook's proof that the elementary cellular automaton Rule 110 is universal illustrates the second criterion for a single local update rule, with an initial configuration prepared from periodic backgrounds [@cook2004].
+  rationale: Rule 110 is the proper name of an elementary cellular automaton in Wolfram numbering, not a measured quantity.
+- id: lean-version
+  kind: definition
+  passage: The file `lean/OneRule.lean` proves Theorem A in Lean 4.15.0 using only the core library.
+  rationale: Software version of the proof checker used, not a result.
+- id: availability-versions
+  kind: definition
+  passage: The simulation uses only the Python 3.12 standard library and no external data. The Lean file uses only the Lean 4.15.0 core library.
+  rationale: Software versions, not results.
+- id: schonfinkel-k-s
+  kind: source
+  passage: The constancy function $C$, now written $K$, satisfies $Kxy = x$, and the fusion function $S$ satisfies $Sxyz = xz(yz)$ [@vanheijenoort1967, pp. 360-362].
+  evidence:
+    citation_id: vanheijenoort1967
+    locator: pp. 360-362
+    depth: fulltext
+    verified: false
+    verification_note: 'Read the English translation (author-hosted course PDF of the van Heijenoort reprint): names of the five functions on p. 360, defining equation of C on p. 361, of S on p. 362. The German original was identified via Crossref only.'
+    quote: And by now letting a, too, be variable we obtain (Cx)y= x, or Cxy = x, as the defining equation of the constancy function C.
+- id: schonfinkel-j
+  kind: source
+  passage: He dismissed it as obviously arbitrary and probably without real significance [@vanheijenoort1967, p. 366].
+  evidence:
+    citation_id: vanheijenoort1967
+    locator: p. 366, section 6
+    depth: fulltext
+    verified: false
+    verification_note: Read section 6 of the translation, including the definitions JC = U, JS = C, Jx = S.
+    quote: which in fact accomplishes the reduction. But on account of its obvious arbitrariness it is probably without any real significance.
+- id: quine-set-theory
+  kind: source
+  passage: Quine's introduction to the translation notes that the analysis of the variable therefore remains bound up with the problems of set theory [@vanheijenoort1967, p. 357].
+  evidence:
+    citation_id: vanheijenoort1967
+    locator: p. 357, introduction by Quine
+    depth: fulltext
+    verified: false
+    verification_note: Read the introduction in the same PDF.
+    quote: a consequence is that the analysis of the variable, so important a result of Schonfinkel's construction, remains all bound up with the perplexities of set theory.
+- id: barker-iota
+  kind: source
+  passage: Barker's iota is $\iota = \lambda x.xSK$, with $\iota\iota = I$, $\iota(\iota(\iota\iota)) = K$ and $\iota(\iota(\iota(\iota\iota))) = S$ [@barker2001].
+  evidence:
+    citation_id: barker2001
+    locator: Section 1, Iota
+    depth: fulltext
+    verified: false
+    verification_note: Read the Internet Archive capture of 15 December 2002 of the page; it gives the semantics of i as ^x.xSK and the counts of 4 and 5 symbols for K and S. The reductions were also checked in the recorded run.
+- id: fokker-x
+  kind: source
+  passage: Fokker constructed $X = \lambda f.fS(\lambda xyz.x)$, from which $XX = K$ and $X(XX) = S$ [@fokker1992].
+  evidence:
+    citation_id: fokker1992
+    locator: Abstract
+    depth: abstract
+    verified: false
+    verification_note: Read the Crossref abstract (a single closed lambda-expression generating all lambda-expressions). The formula of X is taken from Barker's page, which quotes Fokker; the paper itself was not accessible. The two reductions were checked in the recorded run.
+- id: goldberg-schema
+  kind: source
+  passage: Goldberg gives a general schema that packages any finite set of terms into a single generator [@goldberg2001].
+  evidence:
+    citation_id: goldberg2001
+    locator: Abstract and section 4
+    depth: fulltext
+    verified: false
+    verification_note: 'Read the BRICS report PDF: abstract, Example 3.3(iii) (X = lambda x.xSK as a one-point basis) and section 4 (the construction).'
+- id: bellot-craig
+  kind: source
+  passage: Bellot reports that André Chauvin found the proof given there to be incomplete, and gives a short proof whose first lemma is that a single proper combinator capable of defining the identity must be a projection, $Qx_1 \cdots x_n \to x_j$ [@bellot1985].
+  evidence:
+    citation_id: bellot1985
+    locator: 'Publisher online extract: definitions, theorem statement and first lemma'
+    depth: abstract
+    verified: false
+    verification_note: Read the publisher's first-page extract on Cambridge Core, which states the definitions, the theorem and Lemma 1 and cites Curry and Feys (1958, with two sections by W. Craig) and Chauvin's handwritten notes. The rest of the proof was not inspected.
+    quote: Craig's theorem is a result about the cardinality of a proper basis for the theory of combinators. Its proof given in [3] was shown to be incomplete by André Chauvin [2].
+- id: broda-damas
+  kind: source
+  passage: Broda and Damas study the general decision problem of whether a finite set of proper combinators is complete and settle it for the linear and affine $\lambda$-calculi [@brodadamas1997].
+  evidence:
+    citation_id: brodadamas1997
+    locator: Abstract
+    depth: abstract
+    verified: false
+    verification_note: Read the Crossref abstract.
+- id: waldmann-s
+  kind: source
+  passage: Waldmann showed that ground terms built from $S$ alone admit no loops and that normalization of such terms is decidable [@waldmann2000]
+  evidence:
+    citation_id: waldmann2000
+    locator: Abstract
+    depth: abstract
+    verified: false
+    verification_note: Read the abstract via Semantic Scholar (absence of ground loops, decision procedure for normalization of S-terms).
+- id: rtaloop-s
+  kind: source
+  passage: whether convertibility of $S$-terms is decidable has been open since Barendregt posed it [@rtaloop97]
+  evidence:
+    citation_id: rtaloop97
+    locator: Problem 97 statement
+    depth: fulltext
+    verified: false
+    verification_note: Read the problem source file on the RTA List of Open Problems site; the list states the problem as open. No later resolution was searched beyond this page.
+- id: rtaloop-statman
+  kind: source
+  passage: Statman's related question about proper combinators of order below three is also listed as open [@rtaloop96; @statman2000].
+  evidence:
+    citation_id: rtaloop96
+    locator: Problem 96 statement
+    depth: fulltext
+    verified: false
+    verification_note: Read the problem source file; it asks whether the word problem for all proper combinators of order smaller than 3 is decidable and points to Statman (2000) for related results. Statman's paper itself was not accessible.
+- id: cook-rule110
+  kind: source
+  passage: Cook's proof that the elementary cellular automaton Rule 110 is universal illustrates the second criterion for a single local update rule, with an initial configuration prepared from periodic backgrounds [@cook2004].
+  evidence:
+    citation_id: cook2004
+    locator: Abstract; Figure 2 caption
+    depth: fulltext
+    verified: false
+    verification_note: Read the Crossref abstract and the Figure 2 caption in the publisher PDF (glider system emulating a cyclic tag system with periodic glider sequences entering from both sides). The full proof was not checked.
+    quote: The gliders coming from the right are a periodic sequence, as are the ones on the left.
+- id: bennett-stages
+  kind: source
+  passage: Bennett showed that any Turing machine can be made logically reversible by saving all intermediate results, printing the output, and then retracing the first stage backwards to dispose of the saved history [@bennett1973].
+  evidence:
+    citation_id: bennett1973
+    locator: Abstract
+    depth: abstract
+    verified: false
+    verification_note: Read the abstract by OCR of the scanned first page.
+    quote: In the first stage of its computation the logically reversible automaton parallels the corresponding irreversible automaton, except that it saves all intermediate results, thereby avoiding the irreversible operation of erasure.
+- id: landauer-kt
+  kind: source
+  passage: Landauer argued that logically irreversible operations, those without a single-valued inverse, require a minimal heat generation of the order of $kT$ for each irreversible function [@landauer1961]
+  evidence:
+    citation_id: landauer1961
+    locator: Abstract
+    depth: abstract
+    verified: false
+    verification_note: Read the abstract by OCR of the scanned first page of the 2000 reprint.
+    quote: This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per machine cycle, typically of the order of kT for each irreversible function.
+- id: lloyd-bounds
+  kind: source
+  passage: 'Lloyd derives upper bounds on both for a computer of given mass and volume: the rate of elementary operations is limited by the system''s energy, and the number of bits it can register is limited by its entropy [@lloyd2000].'
+  evidence:
+    citation_id: lloyd2000
+    locator: Sections on energy and on entropy; arXiv preprint quant-ph/9908043
+    depth: fulltext
+    verified: false
+    verification_note: Read the arXiv preprint of the Nature article; the version of record was identified via Crossref only.
+- id: lloyd-landauer
+  kind: source
+  passage: Lloyd's account states the precise form as at least $k_B \ln 2$ of entropy for each bit of information lost [@lloyd2000].
+  evidence:
+    citation_id: lloyd2000
+    locator: Box on the role of thermodynamics in computation; arXiv preprint
+    depth: fulltext
+    verified: false
+    verification_note: Read the box in the arXiv preprint.
+    quote: if it goes into unobservable degrees of freedom such as the microscopic motion of molecules it results in an increase of entropy of at least kB ln 2.
+runs:
+- id: main
+  required: true
+  record: verification/main.json

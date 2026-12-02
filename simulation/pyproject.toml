@@ -1,0 +1,6 @@
+[project]
+name = "how-little-machinery-can-compute"
+version = "0.1.0"
+description = "Exhaustive checks for one-rule rewriting: combinatory completeness and Dauchet's simulation"
+requires-python = ">=3.12,<3.13"
+dependencies = []

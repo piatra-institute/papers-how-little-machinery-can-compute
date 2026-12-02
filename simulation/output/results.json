@@ -1,0 +1,183 @@
+{
+  "dauchet_classes": [
+    {
+      "halted_runs": 2112,
+      "initial_configurations": 24,
+      "injective_steps": 35292,
+      "inverse_checked": 35292,
+      "machines": 224,
+      "max_shared_increment": 20,
+      "min_shared_increment": 0,
+      "rewrites_checked": 35640,
+      "runs": 5376,
+      "states": 1,
+      "variable_preserving_machines": 220,
+      "violations": 0,
+      "working_letters": 2
+    },
+    {
+      "halted_runs": 8784,
+      "initial_configurations": 9,
+      "injective_steps": 107364,
+      "inverse_checked": 107364,
+      "machines": 2024,
+      "max_shared_increment": 26,
+      "min_shared_increment": -1,
+      "rewrites_checked": 107784,
+      "runs": 18216,
+      "states": 2,
+      "variable_preserving_machines": 2008,
+      "violations": 0,
+      "working_letters": 1
+    }
+  ],
+  "dauchet_example": {
+    "halting_example": {
+      "halted": true,
+      "rewrites": 2,
+      "transitions": 1,
+      "violations": 0
+    },
+    "initial_size": 23,
+    "injective_steps": 10,
+    "instructions": 3,
+    "letters": 4,
+    "seed_closed_form_holds_from_t2": true,
+    "seed_n1": 71,
+    "shared_increments": [
+      11,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "shared_sizes": [
+      15,
+      26,
+      38,
+      50,
+      62,
+      74,
+      86,
+      98,
+      110,
+      122,
+      134
+    ],
+    "sizes": [
+      23,
+      71,
+      121,
+      173,
+      229,
+      289,
+      353,
+      421,
+      493,
+      569,
+      649
+    ],
+    "skeleton_bound": 40,
+    "states": 2,
+    "violations": 0
+  },
+  "dauchet_totals": {
+    "halted_runs": 10896,
+    "injective_steps": 142656,
+    "inverse_checked": 142656,
+    "machines": 2248,
+    "rewrites_checked": 143424,
+    "runs": 23592,
+    "variable_preserving_machines": 2228,
+    "violations": 0
+  },
+  "environment": {
+    "platform": "macOS-15.1-arm64-arm-64bit",
+    "python": "3.12.11"
+  },
+  "fokker": {
+    "k": {
+      "ok": true,
+      "steps": 5
+    },
+    "s": {
+      "ok": true,
+      "steps": 7
+    }
+  },
+  "iota": {
+    "identity": {
+      "ok": true,
+      "steps": 5
+    },
+    "k": {
+      "ok": true,
+      "steps": 10
+    },
+    "s": {
+      "ok": true,
+      "steps": 12
+    },
+    "self_contained_rule": {
+      "collapsing": false,
+      "duplicating": false
+    }
+  },
+  "max_initial_working_cells": 2,
+  "max_rewrites_per_run": 10,
+  "one_rule": {
+    "bounds": {
+      "candidates": 9,
+      "left_sides": 296,
+      "max_candidate_leaves": 4,
+      "max_depth": 8,
+      "max_leaves": 24,
+      "max_lhs_leaves": 4,
+      "max_rhs_leaves": 4,
+      "max_states": 150
+    },
+    "counts": {
+      "collapsing": 544,
+      "duplicating": 90129,
+      "identity_noncollapsing": 0,
+      "rules": 165744,
+      "s_nonduplicating": 0,
+      "with_identity": 37,
+      "with_identity_and_s": 0,
+      "with_k": 7,
+      "with_k_and_s": 0,
+      "with_s": 3
+    },
+    "first_examples": {
+      "identity": [
+        "('Q', 0)",
+        "0",
+        "'Q'"
+      ],
+      "k": [
+        "(('Q', 0), 1)",
+        "0",
+        "'Q'"
+      ],
+      "s": [
+        "((0, (1, 2)), 3)",
+        "((1, 3), (2, 3))",
+        "('Q', ('Q', 'Q'))"
+      ]
+    }
+  },
+  "seconds": 107.6,
+  "two_rule_control": {
+    "i_ok": true,
+    "i_steps": 2,
+    "k_ok": true,
+    "k_steps": 1,
+    "s_ok": true,
+    "s_steps": 1
+  }
+}
